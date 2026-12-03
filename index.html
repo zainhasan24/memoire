@@ -496,7 +496,7 @@ function LoginView({go,onAuth}){
   const handleGoogle=async()=>{
     if(sb){
       setBusy(true);setErr('');
-      const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/#app'}});
+      const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});
       if(error){setBusy(false);setErr(error.message)}
       return;
     }
@@ -834,19 +834,32 @@ function Intro({onDone}){
 
 /* ---------- App ---------- */
 function App(){
+  const hasCb=()=>location.search.includes('code=')||location.hash.includes('access_token=')||location.hash.includes('error_description=');
   const [route,setRoute]=useState(()=>location.hash.replace('#','')||'');
   const [user,setUser]=useState(()=>store.get('ow:user',null));
+  const [authBusy,setAuthBusy]=useState(()=>hasCb());
   const [theme,setTheme]=useState(()=>store.get('ow:theme',null)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
   const [muted,setMuted]=useState(()=>store.get('ow:muted',false));
-  const [intro,setIntro]=useState(()=>!location.hash.replace('#',''));
+  const [intro,setIntro]=useState(()=>!location.hash.replace('#','')&&!hasCb());
   useEffect(()=>{const f=()=>setRoute(location.hash.replace('#','')||'');addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>{
-    const sb=getSb();if(!sb)return;
+    const sb=getSb();if(!sb){setAuthBusy(false);return}
     const mapUser=su=>({uid:su.id,email:su.email,name:(su.user_metadata&&(su.user_metadata.full_name||su.user_metadata.name))||su.email.split('@')[0],provider:(su.app_metadata&&su.app_metadata.provider)==='google'?'google':'email',role:(user&&user.role)||'Personal Journal'});
-    sb.auth.getSession().then(({data})=>{if(data&&data.session&&data.session.user){const u=mapUser(data.session.user);store.set('ow:user',u);setUser(u);if(location.hash==='#login'||location.hash.includes('access_token'))go('app')}});
+    const enter=(su)=>{
+      const u=mapUser(su);store.set('ow:user',u);setUser(u);setAuthBusy(false);
+      if(hasCb()||location.hash==='#login'||location.hash==='#app'||!location.hash){
+        try{history.replaceState(null,'',location.pathname+'#app')}catch(e){}
+        setRoute('app');window.scrollTo(0,0);
+      }
+    };
+    sb.auth.getSession().then(({data})=>{
+      if(data&&data.session&&data.session.user)enter(data.session.user);
+      else if(!hasCb())setAuthBusy(false);
+    }).catch(()=>setAuthBusy(false));
     const {data:{subscription}}=sb.auth.onAuthStateChange((ev,session)=>{
-      if(ev==='SIGNED_IN'&&session&&session.user){const u=mapUser(session.user);store.set('ow:user',u);setUser(u);go('app')}
-      else if(ev==='SIGNED_OUT'){store.set('ow:user',null);setUser(null)}
+      if((ev==='SIGNED_IN'||ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED')&&session&&session.user)enter(session.user);
+      else if(ev==='INITIAL_SESSION'&&!session)setAuthBusy(false);
+      else if(ev==='SIGNED_OUT'){store.set('ow:user',null);setUser(null);setAuthBusy(false)}
     });
     return()=>subscription.unsubscribe();
   },[]);
@@ -855,6 +868,7 @@ function App(){
   useEffect(()=>{const f=e=>setTheme(e.detail);addEventListener('ow-theme',f);return()=>removeEventListener('ow-theme',f)},[]);
   const go=r=>{location.hash=r;setRoute(r);window.scrollTo(0,0)};
   const common={theme,setTheme,muted,setMuted};
+  if(authBusy)return h`<div className="min-h-screen grid place-items-center text-sm text-zinc-500">Completing sign-in…</div>`;
   if(user&&(route==='login'||route==='app'))return h`<${DashboardView} user=${user} onUpdateUser=${u=>{store.set('ow:user',u);setUser(u)}} ...${common} onLogout=${()=>{const sb=getSb();if(sb)sb.auth.signOut();store.set('ow:user',null);setUser(null);go('')}}/>`;
   if(route==='app'&&!user||route==='login')return h`<${LoginView} go=${go} onAuth=${u=>{store.set('ow:user',u);setUser(u);go('app')}}/>`;
   return h`<${React.Fragment}>${intro&&h`<${Intro} onDone=${()=>setIntro(false)}/>`}<${LandingView} go=${r=>go(user&&r==='login'?'app':r)} ...${common}/></${React.Fragment}>`;
