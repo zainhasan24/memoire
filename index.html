@@ -655,10 +655,11 @@ function LoginView({go,onAuth}){
 }
 
 /* ---------- Notes ---------- */
+const mkId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'n_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
 const seed=()=>{const d=Date.now(),D=864e5;return [
-  {id:'s1',text:'Tiny lamp that glows when a draft is saved.',tag:'Ideas',color:'violet',pinned:true,check:false,items:[],created:d-2*D,updated:d-2*D},
-  {id:'s2',text:'',tag:'Daily List',color:'emerald',pinned:false,check:true,items:[{t:'Oat milk',d:true},{t:'Call Maya',d:false},{t:'Water the ferns',d:false}],created:d-D,updated:d-D},
-  {id:'s3',text:'The quiet hour before the house wakes is mine.',tag:'Personal',color:'default',pinned:false,check:false,items:[],created:d-5*D,updated:d-5*D}]};
+  {id:mkId(),text:'Tiny lamp that glows when a draft is saved.',tag:'Ideas',color:'violet',pinned:true,check:false,items:[],created:d-2*D,updated:d-2*D},
+  {id:mkId(),text:'',tag:'Daily List',color:'default',pinned:false,check:true,items:[{t:'Oat milk',d:true},{t:'Call Maya',d:false},{t:'Water the ferns',d:false}],created:d-D,updated:d-D},
+  {id:mkId(),text:'The quiet hour before the house wakes is mine.',tag:'Personal',color:'default',pinned:false,check:false,items:[],created:d-5*D,updated:d-5*D}]};
 const wc=n=>((n.check?n.items.map(i=>i.t).join(' '):n.text).trim().match(/\S+/g)||[]).length;
 const relTime=ts=>{const s=Math.max(0,Math.floor((Date.now()-ts)/1e3));if(s<60)return 'Just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const hr=Math.floor(m/60);if(hr<24)return hr+'h ago';const d=Math.floor(hr/24);return d<30?d+'d ago':new Date(ts).toLocaleDateString()};
 
@@ -683,7 +684,7 @@ function NoteCard({n,onChange,onDelete}){
       <span className="text-[10px] text-zinc-400 tabular-nums">${saved?relTime(n.updated):'Saving…'}</span></div>
     ${n.check?h`<div className="space-y-1.5">${items.map((it,i)=>h`<div key=${i} className="group/item flex items-center gap-2"><input type="checkbox" checked=${it.d} onChange=${()=>{playClickSound('click');setItem(i,{d:!it.d})}} className="accent-zinc-800 dark:accent-zinc-200 cursor-pointer"/><input ref=${el=>itemRefs.current[i]=el} value=${it.t} placeholder="List item…" onChange=${e=>setItem(i,{t:e.target.value})} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();playClickSound('click');addItemAfter(i)}else if(e.key==='Backspace'&&!it.t&&items.length>1){e.preventDefault();delItem(i)}}} className=${'flex-1 bg-transparent text-sm outline-none '+(it.d?'line-through text-zinc-400':'')}/><button type="button" aria-label="Remove item" onClick=${()=>{playClickSound('click');delItem(i)}} className="opacity-0 group-hover/item:opacity-100 focus:opacity-100 p-0.5 text-zinc-400 hover:text-red-500 transition"><${Ic} n="x" c="w-3.5 h-3.5"/></button></div>`)}
       <button type="button" onClick=${()=>{playClickSound('click');addItemAfter(items.length-1)}} className="text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 pt-0.5">+ Add item</button></div>`
-    :h`<textarea ref=${areaRef} value=${txt} rows=${Math.max(3,txt.split('\n').length)} onChange=${e=>setTxt(e.target.value)} placeholder="Write something…" className="w-full bg-transparent text-sm outline-none leading-relaxed"/>`}
+    :h`<textarea ref=${areaRef} value=${txt} rows=${Math.max(3,txt.split('\n').length)} onChange=${e=>setTxt(e.target.value)} onBlur=${()=>{if(txt!==n.text){onChange({...n,text:txt,items,isNew:false,updated:Date.now()});setSaved(true)}}} placeholder="Write something…" className="w-full bg-transparent text-sm outline-none leading-relaxed"/>`}
     ${palOpen&&h`<div className="flex items-center gap-2 py-2 mt-1 border-t border-zinc-200/60 dark:border-zinc-800/60">${COLORS.map(c=>h`<button key=${c.id} type="button" aria-label=${'Color '+c.label} onClick=${()=>{playClickSound('click');onChange({...n,color:c.id,updated:Date.now()});setPalOpen(false)}} className=${'w-5 h-5 rounded-full '+c.dot+' transition hover:scale-110 '+(col.id===c.id?'ring-2 ring-offset-2 ring-zinc-900 dark:ring-white dark:ring-offset-zinc-900':'')}/>`)}</div>`}
     <div className="flex items-center gap-0.5 mt-2 text-zinc-500">
       <${Btn} cls=${ib+(n.pinned?'text-amber-500':'')} aria-label=${n.pinned?'Unpin':'Pin'} title=${n.pinned?'Unpin':'Pin'} onClick=${()=>onChange({...n,text:txt,items,pinned:!n.pinned})}><${Ic} n="pin"/></${Btn}>
@@ -703,7 +704,7 @@ function NotesStudio({notes,setNotes}){
       e.preventDefault();searchRef.current&&searchRef.current.focus();
     }else if(e.key==='Escape'&&document.activeElement===searchRef.current){setQ('');searchRef.current.blur()}
   };addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[]);
-  const add=(text,t,isNew=false)=>{playClickSound('pop');setNotes([{id:'n'+Date.now(),text,tag:t||(tag==='All'?'Quick Thoughts':tag),color:'default',pinned:false,check:false,items:[],isNew,created:Date.now(),updated:Date.now()},...notes])};
+  const add=(text,t,isNew=false)=>{playClickSound('pop');setNotes([{id:mkId(),text,tag:t||(tag==='All'?'Quick Thoughts':tag),color:'default',pinned:false,check:false,items:[],isNew,created:Date.now(),updated:Date.now()},...notes])};
   const remove=n=>{clearTimeout(undoTimer.current);setDeleted(n);setNotes(notes.filter(x=>x.id!==n.id));undoTimer.current=setTimeout(()=>setDeleted(null),5000)};
   const undo=()=>{if(!deleted)return;playClickSound('pop');clearTimeout(undoTimer.current);setNotes([deleted,...notes]);setDeleted(null)};
   const exportNotes=()=>{playClickSound('pop');const blob=new Blob([JSON.stringify(notes,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='memoire-notes.json';a.click();URL.revokeObjectURL(url)};
@@ -752,33 +753,42 @@ function Telemetry({notes}){
 function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted}){
   const nKey='ow:notes:'+(user.email||'guest@memoire.app');
   const [notes,setNotesRaw]=useState(()=>store.get(nKey,null)||(user.email==='guest@memoire.app'?store.get('ow:notes',null):null)||seed());
-  const [view,setView]=useState('notes'),[menu,setMenu]=useState(false),[syncState,setSyncState]=useState('local');
+  const [view,setView]=useState('notes'),[menu,setMenu]=useState(false),[syncState,setSyncState]=useState('local'),[syncErr,setSyncErr]=useState('');
   const prevRef=useRef(null),sb=getSb(),isCloud=!!(sb&&user.uid);
-  useEffect(()=>{
+  const loadCloud=async()=>{
     if(!isCloud)return;
-    let alive=true;setSyncState('syncing');
-    sb.from('notes').select('*').order('updated_at',{ascending:false}).then(({data,error})=>{
-      if(!alive||error){setSyncState('error');return}
-      if(data&&data.length){const mapped=data.map(fromRow);prevRef.current=mapped;setNotesRaw(mapped);store.set(nKey,mapped)}
-      else{const init=store.get(nKey,null)||seed();prevRef.current=init;sb.from('notes').upsert(init.map(n=>toRow(n,user.uid)));setNotesRaw(init)}
-      setSyncState('synced');
-    });
-    return()=>{alive=false};
-  },[isCloud,user.uid]);
-  const setNotes=n=>{
+    setSyncState('syncing');setSyncErr('');
+    const {data,error}=await sb.from('notes').select('*').order('updated_at',{ascending:false});
+    if(error){setSyncState('error');setSyncErr(error.message);return}
+    if(data&&data.length){
+      const mapped=data.map(fromRow);prevRef.current=mapped;setNotesRaw(mapped);store.set(nKey,mapped);setSyncState('synced');
+    }else{
+      const raw=store.get(nKey,null)||seed();
+      const init=raw.map(x=>/^s[123]$/.test(x.id)?{...x,id:mkId()}:x);
+      const {error:upErr}=await sb.from('notes').upsert(init.map(n=>toRow(n,user.uid)),{onConflict:'id'});
+      if(upErr){setSyncState('error');setSyncErr(upErr.message);return}
+      prevRef.current=init;setNotesRaw(init);store.set(nKey,init);setSyncState('synced');
+    }
+  };
+  useEffect(()=>{if(isCloud)loadCloud()},[isCloud,user.uid]);
+  const setNotes=async n=>{
     setNotesRaw(n);store.set(nKey,n);
     if(!isCloud)return;
     const prev=prevRef.current||[];
     const prevMap=Object.fromEntries(prev.map(x=>[x.id,x]));
     const nextIds=new Set(n.map(x=>x.id));
-    const changed=n.filter(x=>!prevMap[x.id]||prevMap[x.id].updated!==x.updated||prevMap[x.id].pinned!==x.pinned||prevMap[x.id].tag!==x.tag||prevMap[x.id].color!==x.color||prevMap[x.id].check!==x.check);
+    const changed=n.filter(x=>!prevMap[x.id]||prevMap[x.id].updated!==x.updated||prevMap[x.id].text!==x.text||prevMap[x.id].pinned!==x.pinned||prevMap[x.id].tag!==x.tag||prevMap[x.id].color!==x.color||prevMap[x.id].check!==x.check||JSON.stringify(prevMap[x.id].items)!==JSON.stringify(x.items));
     const removed=prev.filter(x=>!nextIds.has(x.id)).map(x=>x.id);
+    if(!changed.length&&!removed.length)return;
     prevRef.current=n;
-    setSyncState('syncing');
-    Promise.all([
-      changed.length?sb.from('notes').upsert(changed.map(x=>toRow(x,user.uid))):Promise.resolve(),
-      removed.length?sb.from('notes').delete().in('id',removed):Promise.resolve()
-    ]).then(()=>setSyncState('synced')).catch(()=>setSyncState('error'));
+    setSyncState('syncing');setSyncErr('');
+    const ops=[];
+    if(changed.length)ops.push(sb.from('notes').upsert(changed.map(x=>toRow(x,user.uid)),{onConflict:'id'}));
+    if(removed.length)ops.push(sb.from('notes').delete().in('id',removed));
+    const res=await Promise.all(ops);
+    const bad=res.find(r=>r&&r.error);
+    if(bad){setSyncState('error');setSyncErr(bad.error.message)}
+    else setSyncState('synced');
   };
   useEffect(()=>{store.set(nKey,notes)},[notes,nKey]);
   const initials=(user.name||user.email||'M').split(/\s+|@/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
@@ -788,6 +798,7 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
     <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3"><${Logo}/>
       <div className="flex p-1 rounded-full bg-zinc-100 dark:bg-zinc-900">${tab('notes','notes','Notes')}${tab('stats','chart','Dashboard')}</div>
       <div className="flex items-center gap-1.5">
+        ${isCloud&&h`<button type="button" onClick=${loadCloud} title=${syncErr||'Refresh from cloud'} className=${'hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition '+(syncState==='error'?'border-rose-500/40 text-rose-500':'border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900')}><span className=${'w-1.5 h-1.5 rounded-full '+(syncState==='syncing'?'bg-amber-400 animate-pulse':syncState==='error'?'bg-rose-500':'bg-emerald-500')}/>${syncState==='syncing'?'Syncing…':syncState==='error'?'Sync error · Retry':'Cloud synced'}</button>`}
         <${Btn} cls="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900" onClick=${()=>setMuted(!muted)} aria-label="Sound"><${Ic} n=${muted?'mute':'vol'}/></${Btn}>
         <span className="relative self-stretch w-12"><${PullCord} up=${0}/></span>
         <div className="relative">
