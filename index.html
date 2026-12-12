@@ -507,7 +507,9 @@ function LoginView({go,onAuth}){
   const handleGoogle=async()=>{
     if(sb){
       setBusy(true);setErr('');
-      const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});
+      const isAndroid=!!window.MemoireAndroid||location.search.includes('app=android');
+      const redir=isAndroid?'memoire://auth/callback':location.origin+'/';
+      const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redir}});
       if(error){setBusy(false);setErr(error.message)}
       return;
     }
