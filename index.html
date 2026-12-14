@@ -23,7 +23,7 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html.dark{color-scheme:dark}
-body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#faf9f6;-webkit-font-smoothing:antialiased}
+html,body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#faf9f6;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
 html.dark body{background:#0b0b0d}
 .paper-grain{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
 .font-serif-accent{font-family:"Instrument Serif",Georgia,serif}
@@ -142,7 +142,7 @@ const P={
 const Ic=({n,c='w-4 h-4'})=>h`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d=${P[n]}/></svg>`;
 const LOGO_DEF={bg:'#000000',m:'#7b6cff',l:'M'};
 const useLogo=()=>LOGO_DEF;
-const Logo=()=>{const c=useLogo();return h`<span className="inline-flex items-center gap-2 font-semibold tracking-[.18em] text-sm"><span className="grid place-items-center min-w-8 h-8 px-1 rounded-xl font-bold text-base ring-1 ring-white/15" style=${{background:c.bg,color:c.m,boxShadow:'0 0 14px '+c.m+'55'}}>${(c.l||'M').toUpperCase()==='M'?h`<svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-label="M"><circle cx="6" cy="5.5" r="2"/><rect x="4" y="9" width="4" height="11" rx=".8"/><rect x="16" y="4" width="4" height="16" rx=".8"/><polygon points="8,9 12,14 16,9 16,14 12,19 8,14"/></svg>`:c.l}</span>MEMOIRE</span>`};
+const Logo=({compact=false})=>{const c=useLogo();return h`<span className="inline-flex items-center gap-2 font-semibold tracking-[.18em] text-sm shrink-0"><span className="grid place-items-center min-w-8 h-8 px-1 rounded-xl font-bold text-base ring-1 ring-white/15" style=${{background:c.bg,color:c.m,boxShadow:'0 0 14px '+c.m+'55'}}>${(c.l||'M').toUpperCase()==='M'?h`<svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-label="M"><circle cx="6" cy="5.5" r="2"/><rect x="4" y="9" width="4" height="11" rx=".8"/><rect x="16" y="4" width="4" height="16" rx=".8"/><polygon points="8,9 12,14 16,9 16,14 12,19 8,14"/></svg>`:c.l}</span><span className=${compact?'hidden sm:inline':''}>MEMOIRE</span></span>`};
 const Btn=({cls='',type='click',onClick,children,...r})=>h`<button ...${r} onClick=${e=>{playClickSound(type);onClick&&onClick(e)}} className=${'transition hover:-translate-y-px active:translate-y-0 '+cls}>${children}</button>`;
 const pill='inline-flex items-center gap-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 backdrop-blur-md px-3 py-1 text-xs text-zinc-600 dark:text-zinc-400';
 const primary='rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-5 py-2.5 text-sm font-medium shadow-sm hover:shadow-lg group justify-center active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/70 focus-visible:ring-offset-2';
@@ -508,7 +508,7 @@ function LoginView({go,onAuth}){
     if(sb){
       setBusy(true);setErr('');
       const isAndroid=!!window.MemoireAndroid||location.search.includes('app=android');
-      const redir=isAndroid?'memoire://auth/callback':location.origin+'/';
+      const redir=isAndroid?location.origin+'/?app=android':location.origin+'/';
       const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redir}});
       if(error){setBusy(false);setErr(error.message)}
       return;
@@ -723,21 +723,21 @@ function NotesStudio({notes,setNotes}){
   const exportNotes=()=>{playClickSound('pop');const blob=new Blob([JSON.stringify(notes,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='memoire-notes.json';a.click();URL.revokeObjectURL(url)};
   const list=useMemo(()=>notes.filter(n=>(tag==='All'||n.tag===tag)&&((n.check?n.items.map(i=>i.t).join(' '):n.text)+n.tag).toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>(b.pinned-a.pinned)||(b.updated-a.updated)),[notes,q,tag]);
-  return h`<div className="grid lg:grid-cols-[240px_1fr] gap-6">
-    <aside className="space-y-4">
+  return h`<div className="grid lg:grid-cols-[240px_1fr] gap-5 sm:gap-6 min-w-0">
+    <aside className="min-w-0 space-y-4">
       <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"><${Ic} n="search"/></span>
         <input ref=${searchRef} value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search notes ( / )" className="w-full rounded-full border border-zinc-200 dark:border-zinc-800 bg-transparent pl-9 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-zinc-400/40"/>
         ${q&&h`<button type="button" aria-label="Clear search" onClick=${()=>setQ('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><${Ic} n="x" c="w-3.5 h-3.5"/></button>`}</div>
-      <div className="flex lg:flex-col gap-2 overflow-x-auto pb-1">${['All',...TAGS].map(t=>h`<${Btn} key=${t} cls=${'shrink-0 text-left text-sm rounded-full px-4 py-1.5 border '+(tag===t?'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white':'border-zinc-200/80 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400')} onClick=${()=>setTag(t)}>${t}${t!=='All'?h`<span className="opacity-50"> · ${notes.filter(n=>n.tag===t).length}</span>`:h`<span className="opacity-50"> · ${notes.length}</span>`}</${Btn}>`)}</div>
+      <div className="flex lg:flex-col gap-2 overflow-x-auto pb-1">${['All',...TAGS].map(t=>h`<${Btn} key=${t} cls=${'shrink-0 text-left text-xs sm:text-sm rounded-full px-3.5 sm:px-4 py-1.5 border '+(tag===t?'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white':'border-zinc-200/80 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400')} onClick=${()=>setTag(t)}>${t}${t!=='All'?h`<span className="opacity-50"> · ${notes.filter(n=>n.tag===t).length}</span>`:h`<span className="opacity-50"> · ${notes.length}</span>`}</${Btn}>`)}</div>
       <div className="flex lg:flex-col gap-2">
-        <${Btn} cls=${primary+' flex-1 lg:w-full flex items-center justify-center gap-2'} type="pop" onClick=${()=>add('',null,true)}><${Ic} n="plus"/>New Note</${Btn}>
-        <${Btn} cls=${ghost+' flex items-center justify-center gap-2 !py-2 text-xs'} onClick=${exportNotes}><${Ic} n="download" c="w-3.5 h-3.5"/>Export JSON</${Btn}>
+        <${Btn} cls=${primary+' flex-1 lg:w-full flex items-center justify-center gap-2 !px-4'} type="pop" onClick=${()=>add('',null,true)}><${Ic} n="plus"/>New Note</${Btn}>
+        <${Btn} cls=${ghost+' flex items-center justify-center gap-2 !py-2 !px-3 text-xs'} onClick=${exportNotes}><${Ic} n="download" c="w-3.5 h-3.5"/>Export JSON</${Btn}>
       </div>
     </aside>
-    <div>
-      <form onSubmit=${e=>{e.preventDefault();if(quick.trim()){add(quick.trim());setQuick('')}}} className="flex gap-2 mb-5">
-        <input value=${quick} onChange=${e=>setQuick(e.target.value)} placeholder="Jot a quick thought and press Enter…" className="flex-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-400/40"/>
-        <button className=${primary}>Add</button></form>
+    <div className="min-w-0">
+      <form onSubmit=${e=>{e.preventDefault();if(quick.trim()){add(quick.trim());setQuick('')}}} className="flex gap-2 mb-5 min-w-0">
+        <input value=${quick} onChange=${e=>setQuick(e.target.value)} placeholder="Jot a quick thought…" className="flex-1 min-w-0 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 sm:px-5 py-2.5 sm:py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-400/40"/>
+        <button className=${primary+' shrink-0 !px-4 sm:!px-5'}>Add</button></form>
       ${list.length?h`<div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 items-start">${list.map(n=>h`<${NoteCard} key=${n.id} n=${n} onChange=${u=>setNotes(notes.map(x=>x.id===u.id?u:x))} onDelete=${()=>remove(n)}/>`)}</div>`
         :h`<div className="text-center text-zinc-400 py-20 text-sm space-y-3"><p>${q||tag!=='All'?'No matching notes found.':'No notes here yet. Your quiet sanctuary awaits.'}</p>${(q||tag!=='All')&&h`<${Btn} cls=${ghost+' !py-1.5 !px-4 text-xs'} onClick=${()=>{setQ('');setTag('All')}}>Clear filters</${Btn}>`}</div>`}
     </div>
@@ -806,16 +806,16 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
   useEffect(()=>{store.set(nKey,notes)},[notes,nKey]);
   const initials=(user.name||user.email||'M').split(/\s+|@/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
   const provLabel=user.provider==='google'?'Google Account':user.provider==='magic'?'Magic Code':user.provider==='sandbox'?'Sandbox Demo':'Email & Password';
-  const tab=(k,i,l)=>h`<${Btn} key=${k} cls=${'flex items-center gap-2 rounded-full px-4 py-1.5 text-sm '+(view===k?'bg-white dark:bg-zinc-800 shadow-sm font-medium':'text-zinc-500')} onClick=${()=>setView(k)}><${Ic} n=${i}/>${l}</${Btn}>`;
-  return h`<div className="min-h-screen"><header className="sticky top-0 z-20 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-md">
-    <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3"><${Logo}/>
-      <div className="flex p-1 rounded-full bg-zinc-100 dark:bg-zinc-900">${tab('notes','notes','Notes')}${tab('stats','chart','Dashboard')}</div>
-      <div className="flex items-center gap-1.5">
+  const tab=(k,i,l)=>h`<${Btn} key=${k} cls=${'flex items-center gap-1.5 rounded-full px-2.5 sm:px-4 py-1 sm:py-1.5 text-xs sm:text-sm '+(view===k?'bg-white dark:bg-zinc-800 shadow-sm font-medium':'text-zinc-500')} onClick=${()=>setView(k)}><${Ic} n=${i} c="w-3.5 h-3.5 sm:w-4 sm:h-4"/>${l}</${Btn}>`;
+  return h`<div className="min-h-screen overflow-x-hidden"><header className="sticky top-0 z-20 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-md">
+    <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2"><${Logo} compact=${true}/>
+      <div className="flex p-1 rounded-full bg-zinc-100 dark:bg-zinc-900 shrink-0">${tab('notes','notes','Notes')}${tab('stats','chart','Dashboard')}</div>
+      <div className="flex items-center gap-1 shrink-0">
         ${isCloud&&h`<button type="button" onClick=${loadCloud} title=${syncErr||'Refresh from cloud'} className=${'hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition '+(syncState==='error'?'border-rose-500/40 text-rose-500':'border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900')}><span className=${'w-1.5 h-1.5 rounded-full '+(syncState==='syncing'?'bg-amber-400 animate-pulse':syncState==='error'?'bg-rose-500':'bg-emerald-500')}/>${syncState==='syncing'?'Syncing…':syncState==='error'?'Sync error · Retry':'Cloud synced'}</button>`}
-        <${Btn} cls="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900" onClick=${()=>setMuted(!muted)} aria-label="Sound"><${Ic} n=${muted?'mute':'vol'}/></${Btn}>
-        <span className="relative self-stretch w-12"><${PullCord} up=${0}/></span>
+        <${Btn} cls="hidden sm:block p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900" onClick=${()=>setMuted(!muted)} aria-label="Sound"><${Ic} n=${muted?'mute':'vol'}/></${Btn}>
+        <span className="relative self-stretch w-10 sm:w-12"><${PullCord} up=${0}/></span>
         <div className="relative">
-          <button type="button" onClick=${()=>{playClickSound('click');setMenu(!menu)}} aria-label="Account menu" className="flex items-center gap-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 pl-1 pr-2.5 py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+          <button type="button" onClick=${()=>{playClickSound('click');setMenu(!menu)}} aria-label="Account menu" className="flex items-center gap-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 p-0.5 sm:pl-1 sm:pr-2.5 sm:py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
             <span className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 text-white text-xs font-semibold grid place-items-center">${initials}</span>
             <span className="hidden md:block text-xs font-medium max-w-[120px] truncate">${user.name||user.email}</span>
             ${user.provider==='google'&&h`<${GIcon} c="w-3.5 h-3.5"/>`}
