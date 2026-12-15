@@ -230,21 +230,21 @@ function Spark(){const [ref,v]=useInView();
 function Bar({pct,d=0}){const [ref,v]=useInView();
   return h`<div ref=${ref} className="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden"><div className="h-full w-full rounded-full bg-zinc-800 dark:bg-zinc-200 origin-left" style=${{width:pct+'%',transform:v?'scaleX(1)':'scaleX(0)',transition:'transform 1.2s cubic-bezier(.22,1,.36,1) '+d+'ms'}}/></div>`}
 
-/* ---------- Floating Dock (Aceternity-style magnifying dock) ---------- */
-function DockItem({mx,it}){
-  const ref=useRef(null),[tip,setTip]=useState(false);
-  let size=40;
-  if(mx!==null&&ref.current&&!RM()){const b=ref.current.getBoundingClientRect();const d=Math.abs(mx-(b.left+b.width/2));size=40+40*Math.max(0,1-d/110)}
-  return h`<button ref=${ref} aria-label=${it.label} onClick=${()=>{playClickSound('click');it.onClick()}} onMouseEnter=${()=>setTip(true)} onMouseLeave=${()=>setTip(false)} onFocus=${()=>setTip(true)} onBlur=${()=>setTip(false)}
-    className="relative grid place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd]/70" style=${{width:size,height:size,transition:RM()?'none':'width .15s ease-out, height .15s ease-out'}}>
-    <${Ic} n=${it.icon} c="w-1/2 h-1/2"/>
-    <span className=${'pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-2 py-1 text-xs transition-opacity duration-150 '+(tip?'opacity-100':'opacity-0')}>${it.label}</span></button>`;
+/* ---------- Floating Dock (Sleek Glass Pill Bar) ---------- */
+function DockItem({it}){
+  const [tip,setTip]=useState(false);
+  if(it.sep)return h`<span aria-hidden="true" className="w-px h-4 bg-[#dfe1e7] dark:bg-white/[0.1] mx-0.5 shrink-0"/>`;
+  if(it.cta)return h`<button aria-label=${it.label} onClick=${()=>{playClickSound('pop');it.onClick()}} className="press ml-0.5 inline-flex items-center gap-1.5 rounded-full bg-[#0f111a] text-[#f9fafc] dark:bg-[#eef0f4] dark:text-[#090a0d] px-3 sm:px-3.5 h-8 sm:h-9 text-xs font-medium shadow-sm hover:opacity-90 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd]">
+    <span className="hidden sm:inline">${it.label}</span><${Ic} n=${it.icon} c="w-3.5 h-3.5"/></button>`;
+  return h`<button aria-label=${it.label} onClick=${()=>{playClickSound('click');it.onClick()}} onMouseEnter=${()=>setTip(true)} onMouseLeave=${()=>setTip(false)} onFocus=${()=>setTip(true)} onBlur=${()=>setTip(false)}
+    className="press relative w-8 h-8 sm:w-9 sm:h-9 grid place-items-center rounded-full text-zinc-500 dark:text-zinc-400 hover:text-[#4555a6] dark:hover:text-[#aebcec] hover:bg-[#e8eeff]/80 dark:hover:bg-[#1e2335] hover:scale-105 transition-all duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd]/70">
+    <${Ic} n=${it.icon} c="w-4 h-4"/>
+    <span className=${'pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#dfe1e7] dark:border-white/10 bg-[#0f111a] text-[#f9fafc] dark:bg-[#eef0f4] dark:text-[#090a0d] px-2.5 py-1 font-mono uppercase text-[10px] tracking-[0.12em] shadow-lg transition-all duration-150 '+(tip?'opacity-100 translate-y-0':'opacity-0 translate-y-1')}>${it.label}</span></button>`;
 }
 function FloatingDock({items}){
-  const [mx,setMx]=useState(null);
-  return h`<div className="fixed left-1/2 -translate-x-1/2 z-30 bottom-3" style=${{marginBottom:'env(safe-area-inset-bottom,0px)'}}>
-    <div onMouseMove=${e=>setMx(e.clientX)} onMouseLeave=${()=>setMx(null)} className="flex items-end gap-2 sm:gap-3 h-16 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md shadow-xl px-3 pb-2">
-      ${items.map(it=>h`<${DockItem} key=${it.label} mx=${mx} it=${it}/>`)}</div></div>`;
+  return h`<div className="fixed left-1/2 -translate-x-1/2 z-30 bottom-3.5 max-w-[calc(100vw-20px)]" style=${{marginBottom:'env(safe-area-inset-bottom,0px)'}}>
+    <div className="flex items-center gap-0.5 sm:gap-1 rounded-full border border-[#dfe1e7]/90 dark:border-white/[0.12] bg-[#f9fafc]/85 dark:bg-[#101116]/85 backdrop-blur-xl shadow-[0_12px_40px_-10px_rgba(15,17,26,0.18)] dark:shadow-[0_16px_44px_-12px_rgba(0,0,0,0.85)] p-1.5">
+      ${items.map((it,idx)=>h`<${DockItem} key=${it.label||'sep-'+idx} it=${it}/>`)}</div></div>`;
 }
 
 /* ---------- Zoom Text Tunnel / Infinite Text Passage (Originkit-style) ---------- */
@@ -681,13 +681,15 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
     </footer>
     ${toast&&h`<div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-xs font-medium shadow-xl">${toast}</div>`}
     <${FloatingDock} items=${[
+      {label:'Download',icon:'download',onClick:()=>document.getElementById('download').scrollIntoView({behavior:RM()?'auto':'smooth'})},
+      {label:'Cloud Sync',icon:'cloud',onClick:()=>document.getElementById('sync').scrollIntoView({behavior:RM()?'auto':'smooth'})},
       {label:'Features',icon:'grid',onClick:()=>document.getElementById('features').scrollIntoView({behavior:RM()?'auto':'smooth'})},
-      {label:'Philosophy',icon:'feather',onClick:()=>document.getElementById('philosophy').scrollIntoView({behavior:RM()?'auto':'smooth'})},
       {label:'Workflow',icon:'zap',onClick:()=>document.getElementById('workflow').scrollIntoView({behavior:RM()?'auto':'smooth'})},
       {label:'Analytics',icon:'chart',onClick:()=>document.getElementById('analytics').scrollIntoView({behavior:RM()?'auto':'smooth'})},
+      {sep:true},
       {label:muted?'Unmute':'Mute',icon:muted?'mute':'vol',onClick:()=>setMuted(!muted)},
       {label:theme==='dark'?'Light mode':'Dark mode',icon:theme==='dark'?'sun':'moon',onClick:()=>setTheme(theme==='dark'?'light':'dark')},
-      {label:'Open app',icon:'arrow',onClick:()=>go('login')}]}/>
+      {label:'Open Studio',icon:'arrow',cta:true,onClick:()=>go('login')}]}/>
   </div>`;
 }
 
