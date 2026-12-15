@@ -372,7 +372,7 @@ function Workflow(){
 
 function LandingView({go,theme,setTheme,muted,setMuted}){
   const [scrolled,setScrolled]=useState(false),[show,setShow]=useState(true),[scrollPct,setScrollPct]=useState(0),[heroTilt,setHeroTilt]=useState(()=>RM()?0:1);
-  const [mockTag,setMockTag]=useState('All'),[toast,setToast]=useState('');
+  const [mockTag,setMockTag]=useState('All'),[toast,setToast]=useState(''),[mockMenu,setMockMenu]=useState('desk');
   useEffect(()=>{let raf=0,last=0;const f=()=>{raf=0;const y=scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
       document.documentElement.style.setProperty('--sy',y);setScrollPct(Math.min(100,y/max*100));
       setHeroTilt(RM()?0:Math.max(0,1-y/360));
@@ -444,14 +444,40 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
       </div>
       <div className="grid lg:grid-cols-[1.22fr_0.9fr] gap-16 lg:gap-12 items-center pb-6">
         <${Reveal}><div className="relative pb-10 sm:pb-12 sm:pr-6">
-          <div className="rounded-2xl border border-zinc-200/90 dark:border-white/10 bg-[#faf9f6] dark:bg-zinc-950 shadow-2xl overflow-hidden select-none">
+          <div className="rounded-[1.6rem] border-[7px] border-zinc-900 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-950 shadow-2xl overflow-hidden select-none">
             <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-100/90 dark:bg-zinc-900/90 border-b border-zinc-200/80 dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="grid place-items-center w-5 h-5 rounded-md bg-[#090a0d] text-[#aebcec] text-[10px] font-bold">M</span>
                 <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300 tracking-wide">MEMOIRE — Desktop</span>
               </div>
-              <div className="flex items-center gap-3 text-zinc-400 text-[11px] font-mono">
-                <span>─</span><span>□</span><span>×</span>
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#dfe1e7] dark:border-white/10 bg-white/80 dark:bg-[#101116]/80 px-2 py-0.5 text-[10px] text-zinc-500">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"/>Cloud synced
+                </span>
+                <span className="hidden sm:inline-grid place-items-center text-zinc-500"><${Ic} n="vol" c="w-3.5 h-3.5"/></span>
+                <div className="relative">
+                  <button type="button" onClick=${()=>{playClickSound('click');setMockMenu(mockMenu==='desk'?'':'desk')}} className="flex items-center gap-1.5 rounded-full border border-[#dfe1e7] dark:border-white/10 bg-white/90 dark:bg-[#101116]/90 pl-0.5 pr-2 py-0.5 text-[10px] font-medium text-[#0f111a] dark:text-[#eef0f4] hover:bg-white dark:hover:bg-zinc-800 transition">
+                    <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#4555a6] to-[#586abd] text-white text-[8px] font-semibold grid place-items-center">ZH</span>
+                    <span className="hidden sm:inline">Zain Hasan</span>
+                    <${GIcon} c="w-2.5 h-2.5"/>
+                  </button>
+                  ${mockMenu==='desk'&&h`<div className="ow-fadeup absolute right-0 mt-1.5 w-52 rounded-2xl border border-[#dfe1e7] dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl p-2.5 z-30 text-left">
+                    <div className="px-1.5 pb-2 border-b border-zinc-200/70 dark:border-zinc-800">
+                      <div className="text-xs font-semibold truncate">Zain Hasan</div>
+                      <div className="text-[10px] text-zinc-400 truncate">zainhasan16.07.2008@gmail.com</div>
+                      <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[9px] text-zinc-500"><${GIcon} c="w-2.5 h-2.5"/>Google Account · Cloud synced</div>
+                    </div>
+                    <div className="py-1.5 border-b border-zinc-200/70 dark:border-zinc-800">
+                      <div className="px-1.5 text-[9px] uppercase tracking-wider text-zinc-400 mb-1">Workspace</div>
+                      <div className="px-1.5 py-1 rounded-lg bg-[#e8eeff] dark:bg-[#1e2335] text-[#4555a6] dark:text-[#aebcec] text-[10px] font-medium flex justify-between"><span>Personal Journal</span><span>✓</span></div>
+                      <div className="px-1.5 py-1 text-[10px] text-zinc-500">Collaborative Workspace</div>
+                    </div>
+                    <div className="mt-1.5 px-1.5 py-1 text-[10px] text-rose-500 flex items-center gap-1.5"><${Ic} n="out" c="w-3 h-3"/>Sign out</div>
+                  </div>`}
+                </div>
+                <div className="flex items-center gap-2 text-zinc-400 text-[11px] font-mono">
+                  <span>─</span><span>□</span><span>×</span>
+                </div>
               </div>
             </div>
             <div className="grid sm:grid-cols-[148px_1fr] min-h-[340px]">
@@ -571,6 +597,29 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
             <p className="font-mono uppercase text-[10px] tracking-[0.14em] text-center text-zinc-400">Open APK to install</p>
           </div>
         </div></${Reveal}>
+      </div>
+    </section>
+    <section id="sync" className="max-w-5xl mx-auto px-4 mt-20">
+      <div className="text-center mb-10">
+        <${Reveal}><span className=${pill}>Cloud Sync & Access</span></${Reveal}>
+        <h2 className="mt-4 font-sans text-3xl sm:text-4xl font-medium tracking-tight"><${Words} text="Your notes, saved everywhere you log in." d=${100}/></h2>
+        <${Reveal} d=${220}><p className="text-zinc-500 dark:text-[#989ba5] font-normal mt-2 max-w-xl mx-auto">Sign in with Google or email, or write locally on your device. Every note stays synced to your account so you can open it anywhere.</p></${Reveal}>
+      </div>
+      <div className="grid md:grid-cols-3 gap-4">
+        ${[
+          ['user','Sign In','Google or Local','Log in with your Google account, email & password, or start in local mode—no setup required.'],
+          ['cloud','Cloud Account','Saved Everywhere','Every note, checklist, pin, and color accent syncs automatically to your cloud account so nothing is lost.'],
+          ['loop','Any Device','Always With You','Log in with your credentials on the web, Android app, or Windows desktop and access your notes anywhere.']
+        ].map(([ic,badge,title,desc],i)=>h`<${Reveal} key=${title} d=${i*100}><div className="card-aura spotlight group h-full rounded-2xl border border-[#dfe1e7] dark:border-white/[0.08] bg-white/80 dark:bg-[#101116]/80 glass-card p-6 hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="w-10 h-10 grid place-items-center rounded-xl bg-[#f1f2f7] dark:bg-[#1b1d22] text-[#4555a6] dark:text-[#aebcec] transition-transform duration-300 group-hover:scale-105"><${Ic} n=${ic} c="w-5 h-5"/></div>
+            <span className="font-mono uppercase text-[10px] tracking-[0.15em] text-zinc-400">${badge}</span>
+          </div>
+          <div>
+            <h3 className="font-sans text-base font-medium">${title}</h3>
+            <p className="text-sm font-normal text-zinc-500 dark:text-[#989ba5] mt-1.5 leading-relaxed">${desc}</p>
+          </div>
+        </div></${Reveal}>`)}
       </div>
     </section>
     <section className="max-w-5xl mx-auto px-4 mt-14 grid md:grid-cols-3 gap-4">${pillars.map(([t,d],i)=>h`<${Reveal} key=${t} d=${i*110}><div className="card-aura spotlight h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] bg-white/70 dark:bg-zinc-900/40 glass-card p-5"><div className="text-sm font-semibold">${t}</div><p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">${d}</p></div></${Reveal}>`)}</section>
