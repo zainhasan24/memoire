@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#090a0d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,9 +13,9 @@
 <title>MEMOIRE — Quiet your mind. Capture your world in words.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={darkMode:'class'}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','-apple-system','BlinkMacSystemFont','"Segoe UI"','Roboto','sans-serif'],serif:['"Instrument Serif"','Georgia','serif'],mono:['"JetBrains Mono"','ui-monospace','SFMono-Regular','monospace']}}}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
@@ -25,17 +25,17 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html.dark{color-scheme:dark}
-html,body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#faf9f6;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
-html.dark body{background:#0b0b0d}
+html,body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f9fafc;color:#0f111a;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
+html.dark body{background:#090a0d;color:#eef0f4}
 .paper-grain{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
 .font-serif-accent{font-family:"Instrument Serif",Georgia,serif}
-.glow{background:radial-gradient(60% 50% at 50% 0%,rgba(123,108,255,.10),rgba(113,113,122,.06) 50%,transparent 78%)}
-html.dark .glow{background:radial-gradient(60% 50% at 50% 0%,rgba(123,108,255,.16),rgba(99,102,241,.05) 50%,transparent 78%)}
-.glass-card{box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.08),inset 0 1px 0 0 rgba(255,255,255,.7)}
-html.dark .glass-card{box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 0 rgba(255,255,255,.06)}
+.glow{background:radial-gradient(60% 50% at 50% 0%,rgba(88,106,189,.18),rgba(64,80,160,.06) 50%,transparent 78%)}
+html.dark .glow{background:radial-gradient(60% 50% at 50% 0%,rgba(174,188,236,.16),rgba(88,106,189,.06) 50%,transparent 78%)}
+.glass-card{box-shadow:0 1px 2px rgba(15,17,26,.04),0 12px 32px -12px rgba(15,17,26,.08),inset 0 1px 0 0 rgba(255,255,255,.7)}
+html.dark .glass-card{box-shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -16px rgba(0,0,0,.75),inset 0 1px 0 0 rgba(255,255,255,.06)}
 .card-aura{position:relative}
-.card-aura::after{content:"";position:absolute;left:12%;right:12%;bottom:-12px;height:24px;border-radius:9999px;background:radial-gradient(closest-side,rgba(123,108,255,.12),rgba(113,113,122,.08),transparent);filter:blur(14px);opacity:.55;z-index:-1;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
-html.dark .card-aura::after{background:radial-gradient(closest-side,rgba(123,108,255,.18),rgba(161,161,170,.06),transparent);opacity:.5}
+.card-aura::after{content:"";position:absolute;left:12%;right:12%;bottom:-12px;height:24px;border-radius:9999px;background:radial-gradient(closest-side,rgba(88,106,189,.16),rgba(64,80,160,.06),transparent);filter:blur(14px);opacity:.55;z-index:-1;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+html.dark .card-aura::after{background:radial-gradient(closest-side,rgba(174,188,236,.16),rgba(88,106,189,.06),transparent);opacity:.5}
 .card-aura:hover::after{opacity:.9;transform:translateY(2px) scaleX(1.04)}
 textarea{resize:none}
 @keyframes owdraw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
@@ -66,10 +66,29 @@ html.dark .ow-shimmer::after{background:linear-gradient(90deg,transparent,rgba(2
 .ow-fadeup{animation:owfadeup .35s cubic-bezier(.22,1,.36,1) both}
 @keyframes owglow{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 .ow-glow{animation:owglow 8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.ow-star,.ow-glow,.ow-fadeup{animation:none;opacity:.6}.ow-shimmer::after{animation:none;display:none}}
+.rv-word{opacity:0;filter:blur(6px);transform:translate3d(0,10px,0);transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--d,0ms),filter .7s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .7s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.rv-word.in{opacity:1;filter:blur(0);transform:none}
+.spotlight{position:relative;overflow:hidden}
+.spotlight::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .45s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(88,106,189,.11),transparent 60%)}
+html.dark .spotlight::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(174,188,236,.13),transparent 60%)}
+.spotlight:hover::before{opacity:1}
+@keyframes ascora-aurora{0%,100%{transform:translate3d(-6%,-4%,0) rotate(0deg) scale(1)}50%{transform:translate3d(6%,4%,0) rotate(16deg) scale(1.1)}}
+.ascora-aurora{animation:ascora-aurora 24s ease-in-out infinite}
+@keyframes ascora-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+.ascora-float{animation:ascora-float 6s ease-in-out infinite}
+@keyframes ascora-drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(72px,-36px,0) scale(1.14)}}
+.ascora-drift-1{animation:ascora-drift 16s ease-in-out infinite alternate}
+.ascora-drift-2{animation:ascora-drift 22s ease-in-out infinite alternate-reverse}
+@keyframes ascora-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ascora-spin{animation:ascora-spin 28s linear infinite}
+.ascora-conic{background:conic-gradient(from 90deg,rgba(95,116,228,.28),rgba(174,188,236,.22),rgba(0,180,188,.22),rgba(95,116,228,.28))}
+html.dark .ascora-conic{background:conic-gradient(from 90deg,rgba(125,149,255,.32),rgba(174,188,236,.24),rgba(58,206,214,.24),rgba(125,149,255,.32))}
+.press{transition:transform .12s cubic-bezier(.22,1,.36,1),background-color .15s,color .15s,box-shadow .15s}
+.press:active{transform:translateY(1px) scale(.985)}
+@media (prefers-reduced-motion:reduce){.ow-star,.ow-glow,.ow-fadeup,.ascora-aurora,.ascora-float,.ascora-drift-1,.ascora-drift-2,.ascora-spin{animation:none;opacity:.6}.ow-shimmer::after{animation:none;display:none}.rv-word{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.spotlight::before{display:none}}
 </style>
 </head>
-<body class="text-zinc-900 dark:text-zinc-100"><div id="root"></div>
+<body class="text-[#0f111a] dark:text-[#eef0f4]"><div id="root"></div>
 <script>
 const {useState,useEffect,useMemo,useRef}=React;
 const h=htm.bind(React.createElement);
@@ -144,18 +163,18 @@ const P={
   monitor:'M3 4h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 21h8M12 17v4'
 };
 const Ic=({n,c='w-4 h-4'})=>h`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d=${P[n]}/></svg>`;
-const LOGO_DEF={bg:'#000000',m:'#7b6cff',l:'M'};
+const LOGO_DEF={bg:'#090a0d',m:'#aebcec',l:'M'};
 const useLogo=()=>LOGO_DEF;
 const Logo=({compact=false})=>{const c=useLogo();return h`<span className="inline-flex items-center gap-2 font-semibold tracking-[.18em] text-sm shrink-0"><span className="grid place-items-center min-w-8 h-8 px-1 rounded-xl font-bold text-base ring-1 ring-white/15" style=${{background:c.bg,color:c.m,boxShadow:'0 0 14px '+c.m+'55'}}>${(c.l||'M').toUpperCase()==='M'?h`<svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-label="M"><circle cx="6" cy="5.5" r="2"/><rect x="4" y="9" width="4" height="11" rx=".8"/><rect x="16" y="4" width="4" height="16" rx=".8"/><polygon points="8,9 12,14 16,9 16,14 12,19 8,14"/></svg>`:c.l}</span><span className=${compact?'hidden sm:inline':''}>MEMOIRE</span></span>`};
-const Btn=({cls='',type='click',onClick,children,...r})=>h`<button ...${r} onClick=${e=>{playClickSound(type);onClick&&onClick(e)}} className=${'transition hover:-translate-y-px active:translate-y-0 '+cls}>${children}</button>`;
-const pill='inline-flex items-center gap-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 backdrop-blur-md px-3 py-1 text-xs text-zinc-600 dark:text-zinc-400';
-const primary='rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-5 py-2.5 text-sm font-medium shadow-sm hover:shadow-lg group justify-center active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/70 focus-visible:ring-offset-2';
-const ghost='rounded-full border border-zinc-200/80 dark:border-zinc-800 px-5 py-2.5 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 justify-center active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/70';
+const Btn=({cls='',type='click',onClick,children,...r})=>h`<button ...${r} onClick=${e=>{playClickSound(type);onClick&&onClick(e)}} className=${'press transition hover:-translate-y-px '+cls}>${children}</button>`;
+const pill='inline-flex items-center gap-2 rounded-full border border-[#dfe1e7] dark:border-white/[0.1] bg-[#f1f2f7]/80 dark:bg-[#101116]/80 backdrop-blur-md px-3 py-1 font-mono uppercase text-[11px] tracking-[0.15em] text-[#4555a6] dark:text-[#aebcec]';
+const primary='rounded-full bg-[#0f111a] text-[#f9fafc] dark:bg-[#eef0f4] dark:text-[#090a0d] px-5 py-2.5 text-sm font-medium shadow-sm hover:shadow-lg group justify-center active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd] dark:focus-visible:ring-[#aebcec] focus-visible:ring-offset-2';
+const ghost='rounded-full border border-[#dfe1e7] dark:border-white/[0.15] px-5 py-2.5 text-sm font-medium hover:bg-[#f1f2f7] dark:hover:bg-[#1b1d22] justify-center active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd] dark:focus-visible:ring-[#aebcec]';
 const TAGS=['Quick Thoughts','Personal','Ideas','Daily List'];
 const COLORS=[
   {id:'default',label:'Default',dot:'bg-zinc-400',card:'bg-white dark:bg-zinc-900/60',border:'border-zinc-200/80 dark:border-zinc-800',pin:'border-zinc-400 dark:border-zinc-600'},
   {id:'stone',label:'Stone',dot:'bg-zinc-600 dark:bg-zinc-300',card:'bg-zinc-50 dark:bg-zinc-900',border:'border-zinc-300/80 dark:border-zinc-700',pin:'border-zinc-500 dark:border-zinc-500'},
-  {id:'violet',label:'Violet',dot:'bg-violet-500',card:'bg-violet-50/40 dark:bg-violet-950/20',border:'border-violet-200/70 dark:border-violet-800/50',pin:'border-violet-400 dark:border-violet-500'}
+  {id:'violet',label:'Blue',dot:'bg-[#586abd]',card:'bg-[#e8eeff]/50 dark:bg-[#1e2335]/40',border:'border-[#586abd]/35 dark:border-[#aebcec]/30',pin:'border-[#586abd] dark:border-[#aebcec]'}
 ];
 
 /* ---------- Text Hover Effect (Aceternity-style, no motion lib) ---------- */
@@ -170,7 +189,7 @@ function TextHoverEffect({text,duration=0}){
     onMouseEnter=${()=>setHovered(true)} onMouseLeave=${()=>setHovered(false)} onMouseMove=${e=>setCursor({x:e.clientX,y:e.clientY})}>
     <defs>
       <linearGradient id="mTextGradient" gradientUnits="userSpaceOnUse" cx="50%" cy="50%" r="25%">
-        ${hovered&&h`<${React.Fragment}><stop offset="0%" stopColor="#a1a1aa"/><stop offset="50%" stopColor="#7b6cff"/><stop offset="100%" stopColor="#52525b"/></${React.Fragment}>`}
+        ${hovered&&h`<${React.Fragment}><stop offset="0%" stopColor="#a1a1aa"/><stop offset="50%" stopColor="#586abd"/><stop offset="100%" stopColor="#52525b"/></${React.Fragment}>`}
       </linearGradient>
       <radialGradient id="mRevealMask" gradientUnits="userSpaceOnUse" r="20%" cx=${mask.cx} cy=${mask.cy} style=${{transition:duration?'all '+duration+'s ease-out':'none'}}><stop offset="0%" stopColor="white"/><stop offset="100%" stopColor="black"/></radialGradient>
       <mask id="mTextMask"><rect x="0" y="0" width="100%" height="100%" fill="url(#mRevealMask)"/></mask>
@@ -200,14 +219,14 @@ function useInView(){const ref=useRef(null),[v,setV]=useState(false);
     const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setV(true);io.disconnect()}},{threshold:.15,rootMargin:'0px 0px -8% 0px'});io.observe(el);return()=>io.disconnect()},[]);
   return [ref,v]}
 const Reveal=({d=0,cls='',kind='rv',children})=>{const [ref,v]=useInView();return h`<div ref=${ref} className=${kind+(v?' in ':' ')+cls} style=${{'--d':d+'ms'}}>${children}</div>`};
-const Words=({text,d=0,step=45})=>{const [ref,v]=useInView();return h`<span ref=${ref} aria-label=${text}>${text.split(' ').map((w,i)=>h`<span key=${i} aria-hidden="true" className=${'rv inline-block mr-[.25em]'+(v?' in':'')} style=${{'--d':(d+i*step)+'ms'}}>${w}</span>`)}</span>`};
+const Words=({text,d=0,step=45})=>{const [ref,v]=useInView();return h`<span ref=${ref} aria-label=${text}>${text.split(' ').map((w,i)=>h`<span key=${i} aria-hidden="true" className=${'rv-word inline-block mr-[.25em]'+(v?' in':'')} style=${{'--d':(d+i*step)+'ms'}}>${w}</span>`)}</span>`};
 function CountUp({to,dec=0,suf=''}){const [ref,v]=useInView(),[n,setN]=useState(RM()?to:0);
   useEffect(()=>{if(!v||RM()){setN(to);return}let raf;const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/1600);setN(to*(1-Math.pow(1-p,3)));if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);return()=>cancelAnimationFrame(raf)},[v]);
   return h`<span ref=${ref} className="tabular-nums">${n.toFixed(dec)}${suf}</span>`}
 function Ring({pct}){const [ref,v]=useInView(),r=26,c=2*Math.PI*r;
-  return h`<svg ref=${ref} viewBox="0 0 64 64" className="w-20 h-20 -rotate-90"><circle cx="32" cy="32" r=${r} fill="none" strokeWidth="6" className="stroke-zinc-200 dark:stroke-zinc-800"/><circle cx="32" cy="32" r=${r} fill="none" strokeWidth="6" strokeLinecap="round" stroke="#7b6cff" strokeDasharray=${c} strokeDashoffset=${v?c*(1-pct/100):c} style=${{transition:'stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .2s'}}/></svg>`}
+  return h`<svg ref=${ref} viewBox="0 0 64 64" className="w-20 h-20 -rotate-90"><circle cx="32" cy="32" r=${r} fill="none" strokeWidth="6" className="stroke-zinc-200 dark:stroke-zinc-800"/><circle cx="32" cy="32" r=${r} fill="none" strokeWidth="6" strokeLinecap="round" stroke="#586abd" strokeDasharray=${c} strokeDashoffset=${v?c*(1-pct/100):c} style=${{transition:'stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .2s'}}/></svg>`}
 function Spark(){const [ref,v]=useInView();
-  return h`<svg ref=${ref} viewBox="0 0 120 40" className="w-full h-20"><path pathLength="1" d="M2 32 L20 24 L38 28 L56 14 L74 20 L92 8 L118 12" fill="none" stroke="#7b6cff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1" strokeDashoffset=${v?0:1} style=${{transition:'stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .3s'}}/></svg>`}
+  return h`<svg ref=${ref} viewBox="0 0 120 40" className="w-full h-20"><path pathLength="1" d="M2 32 L20 24 L38 28 L56 14 L74 20 L92 8 L118 12" fill="none" stroke="#586abd" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1" strokeDashoffset=${v?0:1} style=${{transition:'stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .3s'}}/></svg>`}
 function Bar({pct,d=0}){const [ref,v]=useInView();
   return h`<div ref=${ref} className="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden"><div className="h-full w-full rounded-full bg-zinc-800 dark:bg-zinc-200 origin-left" style=${{width:pct+'%',transform:v?'scaleX(1)':'scaleX(0)',transition:'transform 1.2s cubic-bezier(.22,1,.36,1) '+d+'ms'}}/></div>`}
 
@@ -217,7 +236,7 @@ function DockItem({mx,it}){
   let size=40;
   if(mx!==null&&ref.current&&!RM()){const b=ref.current.getBoundingClientRect();const d=Math.abs(mx-(b.left+b.width/2));size=40+40*Math.max(0,1-d/110)}
   return h`<button ref=${ref} aria-label=${it.label} onClick=${()=>{playClickSound('click');it.onClick()}} onMouseEnter=${()=>setTip(true)} onMouseLeave=${()=>setTip(false)} onFocus=${()=>setTip(true)} onBlur=${()=>setTip(false)}
-    className="relative grid place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/70" style=${{width:size,height:size,transition:RM()?'none':'width .15s ease-out, height .15s ease-out'}}>
+    className="relative grid place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd]/70" style=${{width:size,height:size,transition:RM()?'none':'width .15s ease-out, height .15s ease-out'}}>
     <${Ic} n=${it.icon} c="w-1/2 h-1/2"/>
     <span className=${'pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-2 py-1 text-xs transition-opacity duration-150 '+(tip?'opacity-100':'opacity-0')}>${it.label}</span></button>`;
 }
@@ -250,14 +269,14 @@ function TextRevealCard({text,reveal,title,desc}){
     onMouseEnter=${e=>{setHov(true);upd(e.clientX)}} onMouseLeave=${()=>{setHov(false);setW(0)}} onMouseMove=${e=>upd(e.clientX)}
     onTouchStart=${e=>{setHov(true);upd(e.touches[0].clientX)}} onTouchMove=${e=>upd(e.touches[0].clientX)} onTouchEnd=${()=>{setHov(false);setW(0)}}
     onFocus=${()=>{setHov(true);setW(100)}} onBlur=${()=>{setHov(false);setW(0)}}
-    className="relative max-w-3xl mx-auto overflow-hidden rounded-2xl border border-white/10 bg-[#1d1c20] p-8 sm:p-10 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-500/70" style=${{touchAction:'pan-y'}}>
+    className="relative max-w-3xl mx-auto overflow-hidden rounded-2xl border border-white/10 bg-[#1d1c20] p-8 sm:p-10 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#586abd]/70" style=${{touchAction:'pan-y'}}>
     <h3 className="text-lg text-white">${title}</h3><p className="mt-1 text-sm text-[#a9a9b3]">${desc}</p>
     <div className="relative mt-6 h-44 sm:h-56 overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 flex items-center"><span className=${cls+' text-[#3b3b44]'}>${text}</span></div>
       <div className="absolute inset-0 bg-[#1d1c20]" style=${{clipPath:'inset(0 '+(100-w)+'% 0 0)',transition:hov?'none':'clip-path .4s ease'}}>
         ${STARS.map((st,i)=>h`<i key=${i} className="ow-star" style=${{left:st.l+'%',top:st.t+'%',width:st.s,height:st.s,animationDelay:st.d+'s',animationPlayState:hov?'running':'paused'}}/>`)}
-        <div className="absolute inset-0 flex items-center"><span className=${cls+' text-white'} style=${{textShadow:'0 0 24px rgba(123,108,255,.55)'}}>${reveal}</span></div></div>
-      <div className="absolute top-0 bottom-0 w-2 -translate-x-1/2 bg-gradient-to-b from-transparent via-violet-400/70 to-transparent" style=${{left:w+'%',opacity:hov?1:0,transition:'opacity .3s'}}/>
+        <div className="absolute inset-0 flex items-center"><span className=${cls+' text-white'} style=${{textShadow:'0 0 24px rgba(174,188,236,.55)'}}>${reveal}</span></div></div>
+      <div className="absolute top-0 bottom-0 w-2 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#aebcec]/70 to-transparent" style=${{left:w+'%',opacity:hov?1:0,transition:'opacity .3s'}}/>
     </div></div>`;
 }
 
@@ -306,7 +325,7 @@ function PullCord({up=0}){
       <path ref=${hitRef} d=${rest} fill="none" stroke="transparent" strokeWidth="22" style=${{pointerEvents:'stroke',touchAction:'none',cursor:grab?'grabbing':'grab'}}/>
       <g ref=${beadRef} transform=${'translate('+AX+' '+(AY+LINKS*LINK)+')'} style=${{pointerEvents:'all',touchAction:'none',cursor:grab?'grabbing':'grab'}}>
         <circle fill="transparent" r="20"/>
-        ${focus&&h`<rect className="fill-none stroke-violet-500" height="30" rx="9" strokeWidth="2" width="20" x="-10" y="-4"/>`}
+        ${focus&&h`<rect className="fill-none stroke-[#586abd]" height="30" rx="9" strokeWidth="2" width="20" x="-10" y="-4"/>`}
         <rect className="fill-zinc-800 dark:fill-zinc-300 transition-[fill] duration-300" height="20" rx="5" width="10" x="-5" y="1"/>
       </g></svg>
     <span className="absolute text-center text-[10px] tracking-wide text-zinc-400" style=${{left:AX-20,width:40,top:AY+LINKS*LINK+34}}>Pull</span>
@@ -333,16 +352,16 @@ function Workflow(){
   },[]);
   const pct=(prog*100).toFixed(2)+'%';
   return h`<section id="workflow" className="max-w-5xl mx-auto px-4 mt-28">
-    <div className="text-center mb-12"><${Reveal}><span className=${pill}>Workflow</span></${Reveal}><h2 className="mt-4 text-3xl font-semibold tracking-tight"><${Words} text="Three steps. No ceremony." d=${100}/></h2></div>
+    <div className="text-center mb-12"><${Reveal}><span className=${pill}>Workflow</span></${Reveal}><h2 className="mt-4 font-sans text-3xl font-medium tracking-tight"><${Words} text="Three steps. No ceremony." d=${100}/></h2></div>
     <div className="grid md:grid-cols-2 gap-10">
       <div className="hidden md:block"><div className="sticky top-28 h-72 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden">
         ${steps.map(([t,,m],i)=>h`<div key=${i} className="absolute inset-0 p-8 flex flex-col justify-between" style=${{opacity:a===i?1:0,transform:a===i?'none':'translateY(14px)',transition:'opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1)'}}>
-          <div className="text-xs text-zinc-400">${i+1} of 3</div><div><div className="text-5xl font-semibold tracking-tight">${t.split(' ')[0]}</div><div className="mt-3 inline-block rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 text-xs">${m}</div></div></div>`)}</div></div>
+          <div className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-400">0${i+1} / 03</div><div><div className="text-5xl font-medium tracking-tight">${t.split(' ')[0]}</div><div className="mt-3 inline-block rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 font-mono uppercase text-[11px] tracking-[0.15em]">${m}</div></div></div>`)}</div></div>
       <div ref=${trackRef} className="relative pl-9 sm:pl-11">
         <div aria-hidden="true" className="absolute left-3 sm:left-4 top-8 bottom-8 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800">
           <div className="w-full rounded-full bg-zinc-900 dark:bg-white" style=${{height:pct}}/>
           <div className=${'absolute left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out '+(hit?'scale-115':'scale-100')} style=${{top:pct}}>
-            <span className=${'relative block w-3.5 h-3.5 rounded-full bg-violet-500 ring-4 ring-[#faf9f6] dark:ring-[#0b0b0d] transition-shadow duration-300 '+(hit?'shadow-[0_0_18px_4px_rgba(123,108,255,0.45)]':'shadow-[0_0_10px_1px_rgba(123,108,255,0.3)]')}/>
+            <span className=${'relative block w-3.5 h-3.5 rounded-full bg-[#586abd] dark:bg-[#aebcec] ring-4 ring-[#f9fafc] dark:ring-[#090a0d] transition-shadow duration-300 '+(hit?'shadow-[0_0_18px_4px_rgba(88,106,189,0.5)]':'shadow-[0_0_10px_1px_rgba(88,106,189,0.3)]')}/>
           </div>
         </div>
         ${steps.map(([t,d],i)=>h`<div key=${i} data-i=${i} ref=${el=>refs.current[i]=el} className=${'min-h-[45vh] md:min-h-[55vh] flex flex-col justify-center transition-opacity duration-500 '+(a===i?'opacity-100':'opacity-40')}>
@@ -352,14 +371,17 @@ function Workflow(){
 }
 
 function LandingView({go,theme,setTheme,muted,setMuted}){
-  const [scrolled,setScrolled]=useState(false),[show,setShow]=useState(true),[scrollPct,setScrollPct]=useState(0);
+  const [scrolled,setScrolled]=useState(false),[show,setShow]=useState(true),[scrollPct,setScrollPct]=useState(0),[heroTilt,setHeroTilt]=useState(()=>RM()?0:1);
   const [mockTag,setMockTag]=useState('All'),[toast,setToast]=useState('');
   useEffect(()=>{let raf=0,last=0;const f=()=>{raf=0;const y=scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
       document.documentElement.style.setProperty('--sy',y);setScrollPct(Math.min(100,y/max*100));
+      setHeroTilt(RM()?0:Math.max(0,1-y/360));
       setScrolled(s=>s===(y>24)?s:y>24);if(y<24)setShow(true);else if(y>last+6)setShow(false);else if(y<last-6)setShow(true);last=y};
     const on=()=>{if(!raf)raf=requestAnimationFrame(f)};f();addEventListener('scroll',on,{passive:true});return()=>removeEventListener('scroll',on)},[]);
+  useEffect(()=>{if(RM())return;const onMove=e=>{const c=e.target&&e.target.closest&&e.target.closest('.spotlight');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')};
+    document.addEventListener('pointermove',onMove,{passive:true});return()=>document.removeEventListener('pointermove',onMove)},[]);
   const notePreview=[
-    {tag:'Ideas',col:'border-violet-400/50 dark:border-violet-500/40 bg-white dark:bg-zinc-900/70',pin:true,body:'Tiny lamp that glows softly when a draft is saved.'},
+    {tag:'Ideas',col:'border-[#586abd]/45 dark:border-[#aebcec]/40 bg-white dark:bg-zinc-900/70',pin:true,body:'Tiny lamp that glows softly when a draft is saved.'},
     {tag:'Daily List',col:'border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/50',pin:false,body:'☑ Oat milk\n☐ Call Maya\n☐ Water the ferns'},
     {tag:'Personal',col:'border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60',pin:false,body:'The quiet hour before the house wakes is mine.'},
     {tag:'Quick Thoughts',col:'border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/50',pin:false,body:'128 notes · 9 checklists · 6,420 words'}
@@ -381,13 +403,18 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
   return h`<div className="relative overflow-x-hidden">
     <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-50 opacity-[0.025] dark:opacity-[0.04]"/>
     <div aria-hidden="true" className="fixed top-0 left-0 z-50 h-[2px] bg-zinc-900 dark:bg-white transition-[width] duration-75" style=${{width:scrollPct+'%'}}/>
-    <div className="absolute inset-x-0 top-0 h-[560px] glow pointer-events-none"/>
+    <div className="ascora-aurora absolute inset-x-0 top-0 h-[560px] glow pointer-events-none"/>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="ascora-drift-1 absolute -top-28 left-[12%] w-[420px] h-[420px] rounded-full blur-3xl opacity-45 dark:opacity-35" style=${{background:'radial-gradient(closest-side,rgba(88,106,189,.34),rgba(58,83,141,.10) 55%,transparent)'}}/>
+      <div className="ascora-drift-2 absolute top-[38%] -right-24 w-[460px] h-[460px] rounded-full blur-3xl opacity-35 dark:opacity-30" style=${{background:'radial-gradient(closest-side,rgba(174,188,236,.32),rgba(88,106,189,.14) 55%,transparent)'}}/>
+      <div className="ascora-spin absolute bottom-[-140px] left-[22%] w-[520px] h-[520px] rounded-full blur-3xl opacity-25 dark:opacity-30 ascora-conic"/>
+    </div>
     <div className="h-16"/>
     <nav className="fixed inset-x-0 top-3 z-30 flex justify-center px-3 pointer-events-none" aria-label="Main">
-      <div className=${'pointer-events-auto flex items-center gap-1 sm:gap-3 max-w-full rounded-full border border-zinc-200/80 dark:border-white/10 bg-[#faf9f6]/85 dark:bg-zinc-950/85 backdrop-blur-xl px-3 sm:px-4 py-2 '+(scrolled?'shadow-xl':'glass-card')} style=${{transform:show?'translate3d(0,0,0)':'translate3d(0,-160%,0)',opacity:show?1:0,transition:RM()?'none':'transform .5s cubic-bezier(.22,1,.36,1), opacity .4s ease, box-shadow .4s ease'}}>
+      <div className=${'pointer-events-auto flex items-center gap-1 sm:gap-3 max-w-full rounded-full border border-[#dfe1e7]/90 dark:border-white/10 bg-[#f9fafc]/85 dark:bg-[#090a0d]/85 backdrop-blur-xl px-3 sm:px-4 py-2 '+(scrolled?'shadow-xl':'glass-card')} style=${{transform:show?'translate3d(0,0,0)':'translate3d(0,-160%,0)',opacity:show?1:0,transition:RM()?'none':'transform .5s cubic-bezier(.22,1,.36,1), opacity .4s ease, box-shadow .4s ease'}}>
         <${Logo}/>
         <span className="hidden md:block w-px h-5 bg-zinc-200 dark:bg-zinc-800 mx-1"/>
-        <div className="hidden md:flex gap-5 text-sm text-zinc-500">${nav.map(n=>h`<a key=${n} href=${'#'+n.toLowerCase()} onClick=${e=>{e.preventDefault();playClickSound('click');document.getElementById(n.toLowerCase()).scrollIntoView({behavior:RM()?'auto':'smooth'})}} className=${link}>${n}</a>`)}</div>
+        <div className="hidden md:flex gap-5 text-sm font-medium text-zinc-500">${nav.map(n=>h`<a key=${n} href=${'#'+n.toLowerCase()} onClick=${e=>{e.preventDefault();playClickSound('click');document.getElementById(n.toLowerCase()).scrollIntoView({behavior:RM()?'auto':'smooth'})}} className=${link}>${n}</a>`)}</div>
         <span className="hidden md:block w-px h-5 bg-zinc-200 dark:bg-zinc-800 mx-1"/>
         <${Btn} cls="hidden sm:block p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900" onClick=${()=>setMuted(!muted)} aria-label="Sound"><${Ic} n=${muted?'mute':'vol'}/></${Btn}>
         <span className="relative self-stretch w-12"><${PullCord} up=${21}/></span>
@@ -398,19 +425,19 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
       <${RippleGrid}/>
       <${Reveal}><span className=${pill}>Memoire 2.4 · Local-first notes</span></${Reveal}>
       <${Reveal} d=${120} cls="mt-6 mx-auto h-24 sm:h-32 max-w-2xl"><div role="img" aria-label="Memoire" className="h-full"><${TextHoverEffect} text="MEMOIRE"/></div></${Reveal}>
-      <h1 className="mt-6 text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08]">
+      <h1 className="mt-6 font-serif text-5xl sm:text-7xl font-normal tracking-[-0.02em] leading-[1.02]">
         <${Words} text="Quiet your mind. Capture your world" d=${240}/>
-        <span className="relative inline-block font-serif-accent italic font-normal text-[1.12em] text-zinc-600 dark:text-zinc-300 ml-2">in words.<svg aria-hidden="true" viewBox="0 0 180 14" className="absolute -bottom-1 left-0 w-full h-3 text-violet-500/70"><path pathLength="1" d="M3 10 Q 90 2 177 9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="ow-draw" style=${{animationDelay:'1.1s'}}/></svg></span>
+        <span className="relative inline-block italic font-normal text-[#4555a6] dark:text-[#aebcec] ml-2.5">in words.<svg aria-hidden="true" viewBox="0 0 180 14" className="absolute -bottom-1 left-0 w-full h-3 text-[#586abd]/80 dark:text-[#aebcec]/80"><path pathLength="1" d="M3 10 Q 90 2 177 9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="ow-draw" style=${{animationDelay:'1.1s'}}/></svg></span>
       </h1>
-      <${Reveal} d=${700}><p className="mt-5 text-zinc-500 dark:text-zinc-400 text-lg max-w-xl mx-auto leading-relaxed">Open a blank note, write what’s on your mind, and close the tab. Everything stays on your device—searchable, quiet, and yours.</p></${Reveal}>
+      <${Reveal} d=${700}><p className="mt-5 text-zinc-500 dark:text-zinc-400 text-lg font-normal max-w-xl mx-auto leading-relaxed">Open a blank note, write what’s on your mind, and close the tab. Everything stays on your device—searchable, quiet, and yours.</p></${Reveal}>
       <${Reveal} d=${850}><div className="mt-8 flex flex-wrap gap-3 justify-center">
         <${Btn} cls=${primary+' inline-flex items-center gap-2 !px-6 !py-3'} onClick=${()=>go('login')}>Start Writing ${arrow}</${Btn}>
         <${Btn} cls=${ghost+' group inline-flex items-center gap-2 !px-6 !py-3'} type="pop" onClick=${()=>document.getElementById('workflow').scrollIntoView({behavior:RM()?'auto':'smooth'})}>How it works ${arrow}</${Btn}></div>
-      <p className="mt-5 text-xs text-zinc-400">No ads · Works offline · Export JSON anytime</p></${Reveal}>
+      <p className="mt-5 font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400">No ads · Works offline · Export JSON anytime</p></${Reveal}>
     </section>
-    <section className="max-w-5xl mx-auto px-4 relative"><${Reveal} kind="clip">
-      <div aria-hidden="true" className="ow-glow absolute -inset-4 bg-zinc-400/10 dark:bg-violet-500/10 blur-3xl -z-10 rounded-3xl"/>
-      <div className="rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl shadow-2xl glass-card overflow-hidden">
+    <section className="max-w-5xl mx-auto px-4 relative" style=${{perspective:'1200px'}}><${Reveal} kind="clip">
+      <div aria-hidden="true" className="ow-glow absolute -inset-4 bg-[#586abd]/10 dark:bg-[#aebcec]/10 blur-3xl -z-10 rounded-3xl"/>
+      <div className="rounded-2xl border border-[#dfe1e7] dark:border-white/10 bg-white/95 dark:bg-[#101116]/95 backdrop-blur-xl shadow-2xl glass-card overflow-hidden transition-transform duration-150 ease-out origin-top will-change-transform" style=${{transform:RM()?'none':`rotateX(${(heroTilt*12).toFixed(2)}deg) scale(${(1-heroTilt*0.05).toFixed(4)})`}}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-200/80 dark:border-white/[0.08]">
           <div className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"/><i className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"/><i className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"/><span className="ml-3 text-xs text-zinc-400 font-mono">memoire.app/studio</span></div>
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2 py-0.5 text-[10px] text-zinc-400 font-mono">/ to search</span>
@@ -421,27 +448,27 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
           </div>
           <div className="p-5 grid sm:grid-cols-2 gap-3.5 content-start">
             ${notePreview.map((n,idx)=>h`<div key=${mockTag+'-'+n.tag} style=${{animationDelay:(idx*55)+'ms'}} className=${'ow-fadeup rounded-xl border p-4 text-sm hover:-translate-y-0.5 hover:shadow-md transition '+n.col}>
-              <div className="flex items-center justify-between mb-2"><span className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500">${n.tag}</span>${n.pin&&h`<span className="text-[10px] text-violet-500 font-medium">Pinned</span>`}</div>
+              <div className="flex items-center justify-between mb-2"><span className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500">${n.tag}</span>${n.pin&&h`<span className="text-[10px] text-[#4555a6] dark:text-[#aebcec] font-medium">Pinned</span>`}</div>
               <div className="whitespace-pre-line text-zinc-700 dark:text-zinc-200 leading-relaxed">${n.body}</div></div>`)}
           </div></div></div></${Reveal}></section>
-    <section className="max-w-5xl mx-auto px-4 mt-14 grid md:grid-cols-3 gap-4">${pillars.map(([t,d],i)=>h`<${Reveal} key=${t} d=${i*110}><div className="card-aura h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] bg-white/70 dark:bg-zinc-900/40 glass-card p-5"><div className="text-sm font-semibold">${t}</div><p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">${d}</p></div></${Reveal}>`)}</section>
+    <section className="max-w-5xl mx-auto px-4 mt-14 grid md:grid-cols-3 gap-4">${pillars.map(([t,d],i)=>h`<${Reveal} key=${t} d=${i*110}><div className="card-aura spotlight h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] bg-white/70 dark:bg-zinc-900/40 glass-card p-5"><div className="text-sm font-semibold">${t}</div><p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">${d}</p></div></${Reveal}>`)}</section>
     <section className="mt-24 min-h-[80vh] flex flex-col justify-center"><${Reveal}><div className="text-center px-4"><p className="text-base sm:text-xl text-zinc-500">A quiet place for your</p><${ZoomTunnel} words=${['thoughts','ideas','lists','plans','memories','words']}/></div></${Reveal}></section>
     <section id="features" className="max-w-6xl mx-auto px-4 mt-28">
-      <div className="text-center mb-12"><${Reveal}><span className=${pill}>Features</span></${Reveal}><h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"><${Words} text="Everything a note needs. Nothing it doesn’t." d=${100}/></h2></div>
+      <div className="text-center mb-12"><${Reveal}><span className=${pill}>Features</span></${Reveal}><h2 className="mt-4 font-sans text-3xl sm:text-4xl font-medium tracking-tight"><${Words} text="Everything a note needs. Nothing it doesn’t." d=${100}/></h2></div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <${Reveal} cls="lg:col-span-2"><div className="card-aura group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
+        <${Reveal} cls="lg:col-span-2"><div className="card-aura spotlight group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
           <div><div className="w-10 h-10 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 mb-4 transition-transform duration-300 group-hover:scale-105"><${Ic} n="zap" c="w-5 h-5"/></div><h3 className="text-lg font-semibold">Quick-bar capture</h3><p className="text-sm text-zinc-500 mt-1.5 max-w-lg">Type a single line at the top of your studio and press Enter. No modal dialogs, no mandatory titles.</p></div>
           <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60 px-4 py-2.5 flex items-center justify-between text-xs text-zinc-400"><span>Jot a quick thought and press Enter…</span><span className="rounded bg-zinc-200/70 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px] transition group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-900">↵ Enter</span></div>
         </div></${Reveal}>
-        <${Reveal} d=${110}><div className="card-aura group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
+        <${Reveal} d=${110}><div className="card-aura spotlight group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
           <div><div className="w-10 h-10 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 mb-4 transition-transform duration-300 group-hover:scale-105"><${Ic} n="save" c="w-5 h-5"/></div><h3 className="text-lg font-semibold">Quiet auto-save</h3><p className="text-sm text-zinc-500 mt-1.5">Every keystroke saves automatically to your device, with 5-second undo if you delete by mistake.</p></div>
           <div className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"><span className="w-2 h-2 rounded-full bg-zinc-900 dark:bg-white"/>Saved on device</div>
         </div></${Reveal}>
-        <${Reveal} d=${160}><div className="card-aura group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
+        <${Reveal} d=${160}><div className="card-aura spotlight group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
           <div><div className="w-10 h-10 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 mb-4 transition-transform duration-300 group-hover:scale-105"><${Ic} n="palette" c="w-5 h-5"/></div><h3 className="text-lg font-semibold">Subtle accents & pinning</h3><p className="text-sm text-zinc-500 mt-1.5">Pin important notes to the top and mark them with three restrained paper tones.</p></div>
           <div className="flex items-center gap-2">${COLORS.map(c=>h`<span key=${c.id} className=${'w-5 h-5 rounded-full transition-transform duration-200 hover:scale-125 '+c.dot}/>`)}</div>
         </div></${Reveal}>
-        <${Reveal} d=${220} cls="lg:col-span-2"><div className="card-aura group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
+        <${Reveal} d=${220} cls="lg:col-span-2"><div className="card-aura spotlight group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
           <div><div className="w-10 h-10 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 mb-4 transition-transform duration-300 group-hover:scale-105"><${Ic} n="grid" c="w-5 h-5"/></div><h3 className="text-lg font-semibold">Checklists & 28-day rhythm</h3><p className="text-sm text-zinc-500 mt-1.5 max-w-lg">Flip any note into a keyboard-friendly checklist and see your last 28 days of writing activity at a glance.</p></div>
           <div className="grid grid-cols-7 gap-1.5 max-w-[210px]">${[0,1,2,0,3,1,2,2,0,1,3,2,1,3].map((v,i)=>h`<span key=${i} className=${'h-3 rounded-sm transition-transform duration-200 hover:scale-125 '+(v===0?'bg-zinc-200 dark:bg-zinc-800':v===1?'bg-zinc-400 dark:bg-zinc-600':v===2?'bg-zinc-600 dark:bg-zinc-400':'bg-zinc-900 dark:bg-white')}/>`)}</div>
         </div></${Reveal}>
@@ -451,62 +478,163 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
     <section className="max-w-6xl mx-auto px-4 mt-28"><${Reveal}><${TextRevealCard} text="Notes feel heavy." reveal="Memoire makes them weightless." title="Hover to reveal" desc="Slide across the card, or drag with your finger."/></${Reveal}></section>
     <${Workflow}/>
     <section className="max-w-6xl mx-auto px-4 mt-28">
-      <div className="text-center mb-12"><${Reveal}><span className=${pill}>Tactile craft</span></${Reveal}><h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"><${Words} text="Small details you actually feel." d=${100}/></h2></div>
-      <div className="grid md:grid-cols-3 gap-4">${shortcuts.map(([key,title,desc],i)=>h`<${Reveal} key=${title} d=${i*110}><div className="card-aura h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-6 bg-white/80 dark:bg-zinc-900/50 glass-card flex flex-col justify-between gap-5">
+      <div className="text-center mb-12"><${Reveal}><span className=${pill}>Tactile craft</span></${Reveal}><h2 className="mt-4 font-sans text-3xl sm:text-4xl font-medium tracking-tight"><${Words} text="Small details you actually feel." d=${100}/></h2></div>
+      <div className="grid md:grid-cols-3 gap-4">${shortcuts.map(([key,title,desc],i)=>h`<${Reveal} key=${title} d=${i*110}><div className="card-aura spotlight h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-6 bg-white/80 dark:bg-zinc-900/50 glass-card flex flex-col justify-between gap-5">
         <span className="w-fit rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 px-3 py-1 font-mono text-xs font-semibold">${key}</span>
         <div><div className="text-sm font-semibold">${title}</div><p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">${desc}</p></div>
       </div></${Reveal}>`)}</div>
     </section>
     <section id="analytics" className="max-w-5xl mx-auto px-4 mt-28">
-      <div className="text-center mb-10"><${Reveal}><span className=${pill}>Analytics</span></${Reveal}><h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"><${Words} text="Watch your writing habit grow." d=${100}/></h2><${Reveal} d=${400}><p className="text-zinc-500 mt-2">Totals, tag distribution and a 28-day heatmap, all computed on your device.</p></${Reveal}></div>
+      <div className="text-center mb-10"><${Reveal}><span className=${pill}>Analytics</span></${Reveal}><h2 className="mt-4 font-sans text-3xl sm:text-4xl font-medium tracking-tight"><${Words} text="Watch your writing habit grow." d=${100}/></h2><${Reveal} d=${400}><p className="text-zinc-500 font-normal mt-2">Totals, tag distribution and a 28-day heatmap, all computed on your device.</p></${Reveal}></div>
       <div className="grid md:grid-cols-3 gap-4">
-        <${Reveal}><div className="card-aura h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-5 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-lg transition"><div className="text-xs text-zinc-500">Weekly goal</div><div className="flex items-center gap-4 mt-3"><${Ring} pct=${72}/><div className="text-3xl font-semibold"><${CountUp} to=${72} suf="%"/></div></div></div></${Reveal}>
-        <${Reveal} d=${140}><div className="card-aura h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-5 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-lg transition"><div className="text-xs text-zinc-500">Notes per day</div><${Spark}/></div></${Reveal}>
-        <${Reveal} d=${280}><div className="card-aura h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-5 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-lg transition space-y-3"><div className="text-xs text-zinc-500">By tag</div>${[['Ideas',64],['Personal',42],['Daily List',28]].map(([t,p],i)=>h`<div key=${t}><div className="flex justify-between text-xs mb-1"><span>${t}</span><span>${p}%</span></div><${Bar} pct=${p} d=${i*150}/></div>`)}</div></${Reveal}>
+        <${Reveal}><div className="card-aura spotlight h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-5 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-lg transition"><div className="text-xs text-zinc-500">Weekly goal</div><div className="flex items-center gap-4 mt-3"><${Ring} pct=${72}/><div className="text-3xl font-semibold"><${CountUp} to=${72} suf="%"/></div></div></div></${Reveal}>
+        <${Reveal} d=${140}><div className="card-aura spotlight h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-5 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-lg transition"><div className="text-xs text-zinc-500">Notes per day</div><${Spark}/></div></${Reveal}>
+        <${Reveal} d=${280}><div className="card-aura spotlight h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] p-5 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-lg transition space-y-3"><div className="text-xs text-zinc-500">By tag</div>${[['Ideas',64],['Personal',42],['Daily List',28]].map(([t,p],i)=>h`<div key=${t}><div className="flex justify-between text-xs mb-1"><span>${t}</span><span>${p}%</span></div><${Bar} pct=${p} d=${i*150}/></div>`)}</div></${Reveal}>
       </div>
     </section>
-    <section id="download" className="max-w-5xl mx-auto px-4 mt-28">
-      <div className="text-center mb-10">
+    <section id="download" className="relative max-w-6xl mx-auto px-4 mt-28">
+      <div aria-hidden="true" className="ascora-spin pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[380px] rounded-full blur-3xl opacity-30 dark:opacity-45 ascora-conic -z-10"/>
+      <div className="text-center mb-12">
         <${Reveal}><span className=${pill}>Apps</span></${Reveal}>
-        <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"><${Words} text="Take Memoire everywhere." d=${100}/></h2>
-        <${Reveal} d=${250}><p className="text-zinc-500 mt-2 max-w-lg mx-auto">Write on your phone or desktop with the same account—notes sync quietly across your devices.</p></${Reveal}>
+        <h2 className="mt-4 font-sans text-3xl sm:text-4xl font-medium tracking-tight"><${Words} text="Take Memoire everywhere." d=${100}/></h2>
+        <${Reveal} d=${250}><p className="text-zinc-500 font-normal mt-2 max-w-lg mx-auto">Write on your phone or desktop with the same account—notes sync quietly across your devices.</p></${Reveal}>
       </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        <${Reveal}><div className="card-aura group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
-          <div>
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <div className="w-10 h-10 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 transition-transform duration-300 group-hover:scale-105"><${Ic} n="phone" c="w-5 h-5"/></div>
-              <span className="rounded-full border border-zinc-200 dark:border-zinc-700 px-2.5 py-0.5 text-[11px] font-medium text-zinc-500">Android · 3.0 MB</span>
+      <div className="grid lg:grid-cols-[1.22fr_0.9fr] gap-16 lg:gap-12 items-center pb-6">
+        <${Reveal}><div className="relative pb-10 sm:pb-12 sm:pr-6">
+          <div className="rounded-2xl border border-zinc-200/90 dark:border-white/10 bg-[#faf9f6] dark:bg-zinc-950 shadow-2xl overflow-hidden select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-100/90 dark:bg-zinc-900/90 border-b border-zinc-200/80 dark:border-white/[0.08]">
+              <div className="flex items-center gap-2">
+                <span className="grid place-items-center w-5 h-5 rounded-md bg-[#090a0d] text-[#aebcec] text-[10px] font-bold">M</span>
+                <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300 tracking-wide">MEMOIRE — Desktop</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-400 text-[11px] font-mono">
+                <span>─</span><span>□</span><span>×</span>
+              </div>
             </div>
-            <h3 className="text-lg font-semibold">Mobile App</h3>
-            <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">Native Android app with in-app Google sign-in, quick capture, and automatic cloud sync.</p>
+            <div className="grid sm:grid-cols-[148px_1fr] min-h-[340px]">
+              <div className="hidden sm:flex flex-col justify-between p-3.5 border-r border-zinc-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-zinc-900/30 text-[11px]">
+                <div className="space-y-1">
+                  <div className="px-2.5 py-1.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-medium">All Notes</div>
+                  <div className="px-2.5 py-1.5 rounded-full text-zinc-500">Quick Thoughts</div>
+                  <div className="px-2.5 py-1.5 rounded-full text-zinc-500">Ideas</div>
+                  <div className="px-2.5 py-1.5 rounded-full text-zinc-500">Daily List</div>
+                  <div className="px-2.5 py-1.5 rounded-full text-zinc-500">Personal</div>
+                </div>
+                <div className="px-2.5 pt-3 border-t border-zinc-200/70 dark:border-white/[0.06] text-[10px] text-zinc-400 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"/>Synced
+                </div>
+              </div>
+              <div className="p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 px-3.5 py-2 text-xs text-zinc-400">
+                  <span>Jot a quick thought and press Enter…</span>
+                  <span className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px]">↵</span>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-[#586abd]/45 dark:border-[#aebcec]/40 bg-white dark:bg-zinc-900/80 p-3.5 shadow-sm">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-[9px] uppercase tracking-wider font-semibold text-zinc-400">Ideas</span>
+                      <span className="text-[9px] text-[#4555a6] dark:text-[#aebcec] font-medium">Pinned</span>
+                    </div>
+                    <p className="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed">Tiny lamp toggle that glows softly when a draft is saved.</p>
+                  </div>
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/50 p-3.5">
+                    <div className="text-[9px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Daily List</div>
+                    <div className="space-y-1 text-xs text-zinc-600 dark:text-zinc-300">
+                      <div className="flex items-center gap-1.5"><span className="text-zinc-400">☑</span><span className="line-through text-zinc-400">Morning pages</span></div>
+                      <div className="flex items-center gap-1.5"><span>☐</span><span>Review weekly notes</span></div>
+                      <div className="flex items-center gap-1.5"><span>☐</span><span>Export JSON backup</span></div>
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-3.5 sm:col-span-2">
+                    <div className="text-[9px] uppercase tracking-wider font-semibold text-zinc-400 mb-1">Personal</div>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">The quiet hour before the city wakes is mine.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="space-y-2.5">
-            <a href="/MEMOIRE.apk" download="MEMOIRE.apk" onClick=${()=>playClickSound('pop')} className=${primary+' inline-flex items-center justify-center gap-2 !px-5 !py-2.5 w-full sm:w-auto'}><${Ic} n="download" c="w-4 h-4"/>Download Android APK</a>
-            <p className="text-[11px] text-zinc-400">Android 8.0+ · Open the downloaded APK to install</p>
+          <div className="ascora-float spotlight relative sm:absolute sm:bottom-0 sm:right-0 -mt-12 sm:mt-0 mx-3 sm:mx-0 z-20 sm:w-[300px] rounded-2xl border border-[#dfe1e7] dark:border-white/15 bg-white/90 dark:bg-[#101116]/90 backdrop-blur-xl p-4 shadow-2xl space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"><${Ic} n="monitor" c="w-4 h-4"/></span>
+                <div>
+                  <div className="text-sm font-medium leading-tight">Desktop App</div>
+                  <div className="font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400 mt-0.5">Windows · 235 KB</div>
+                </div>
+              </div>
+            </div>
+            <a href="/MEMOIRE-Windows.zip" download="MEMOIRE-Windows.zip" onClick=${()=>playClickSound('pop')} className=${primary+' w-full inline-flex items-center justify-center gap-2 !py-2.5 !text-xs'}><${Ic} n="download" c="w-4 h-4"/>Download EXE</a>
+            <p className="font-mono uppercase text-[10px] tracking-[0.14em] text-center text-zinc-400">Extract zip & launch MEMOIRE.exe</p>
           </div>
         </div></${Reveal}>
-        <${Reveal} d=${120}><div className="card-aura group h-full rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] hover:border-zinc-400/60 dark:hover:border-zinc-600 p-6 bg-white/80 dark:bg-zinc-900/50 glass-card hover:-translate-y-1 hover:shadow-xl transition flex flex-col justify-between gap-6">
-          <div>
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <div className="w-10 h-10 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 transition-transform duration-300 group-hover:scale-105"><${Ic} n="monitor" c="w-5 h-5"/></div>
-              <span className="rounded-full border border-zinc-200 dark:border-zinc-700 px-2.5 py-0.5 text-[11px] font-medium text-zinc-500">Windows · 235 KB</span>
+        <${Reveal} d=${140}><div className="relative mx-auto w-full max-w-[332px] pb-12">
+          <div className="mx-auto w-[262px] sm:w-[274px] h-[535px] rounded-[2.7rem] border-[7px] border-zinc-900 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-950 shadow-2xl overflow-hidden flex flex-col select-none">
+            <div className="flex items-center justify-between px-5 pt-3 pb-2 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
+              <span>9:41</span>
+              <span className="w-16 h-4 rounded-full bg-zinc-900 dark:bg-zinc-800"/>
+              <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2 rounded-[2px] border border-current inline-block relative"><i className="absolute inset-0.5 bg-current"/></i></span>
             </div>
-            <h3 className="text-lg font-semibold">Desktop App</h3>
-            <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">Standalone Windows desktop app powered by WebView2. Distraction-free window with zero setup.</p>
+            <div className="px-3.5 py-2.5 border-b border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2">
+              <span className="grid place-items-center w-6 h-6 rounded-lg bg-[#090a0d] text-[#aebcec] text-[11px] font-bold">M</span>
+              <div className="flex items-center rounded-full bg-zinc-100 dark:bg-zinc-900 p-0.5 text-[10px]">
+                <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-800 font-medium shadow-sm">Notes</span>
+                <span className="px-2 py-0.5 text-zinc-400">Dashboard</span>
+              </div>
+              <span className="w-6 h-6 rounded-full bg-[#e8eeff] dark:bg-[#1e2335] text-[#4555a6] dark:text-[#aebcec] grid place-items-center text-[9px] font-bold">ZH</span>
+            </div>
+            <div className="p-3.5 space-y-2.5 flex-1">
+              <div className="flex items-center justify-between rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 px-3 py-2 text-[11px] text-zinc-400">
+                <span>Jot a quick thought…</span>
+                <span className="w-5 h-5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 grid place-items-center text-xs font-medium">+</span>
+              </div>
+              <div className="flex gap-1.5 text-[10px] overflow-hidden">
+                <span className="px-2.5 py-1 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-medium">All</span>
+                <span className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-500">Ideas</span>
+                <span className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-500">Daily List</span>
+              </div>
+              <div className="rounded-xl border border-[#586abd]/45 dark:border-[#aebcec]/40 bg-white dark:bg-zinc-900/80 p-3 shadow-sm">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[9px] uppercase tracking-wider font-semibold text-zinc-400">Ideas</span>
+                  <span className="text-[9px] text-[#4555a6] dark:text-[#aebcec] font-medium">Pinned</span>
+                </div>
+                <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed">Midnight lamp toggle with a soft tactile click.</p>
+              </div>
+              <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/50 p-3">
+                <div className="text-[9px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Daily List</div>
+                <div className="space-y-1 text-[11px] text-zinc-700 dark:text-zinc-300">
+                  <div className="flex items-center gap-1.5"><span className="text-zinc-400">☑</span><span className="line-through text-zinc-400">Morning pages</span></div>
+                  <div className="flex items-center gap-1.5"><span className="text-zinc-400">☑</span><span className="line-through text-zinc-400">Sync notes on phone</span></div>
+                  <div className="flex items-center gap-1.5"><span>☐</span><span>Sketch new cover</span></div>
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-3">
+                <div className="text-[9px] uppercase tracking-wider font-semibold text-zinc-400 mb-1">Personal</div>
+                <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">The quiet hour before the city wakes is mine.</p>
+              </div>
+            </div>
+            <div className="pt-1 pb-2.5 flex justify-center">
+              <span className="w-24 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700"/>
+            </div>
           </div>
-          <div className="space-y-2.5">
-            <a href="/MEMOIRE-Windows.zip" download="MEMOIRE-Windows.zip" onClick=${()=>playClickSound('pop')} className=${primary+' inline-flex items-center justify-center gap-2 !px-5 !py-2.5 w-full sm:w-auto'}><${Ic} n="download" c="w-4 h-4"/>Download for Windows</a>
-            <p className="text-[11px] text-zinc-400">Windows 10 / 11 · Extract the zip & launch MEMOIRE.exe</p>
+          <div className="ascora-float spotlight absolute bottom-0 left-1 sm:-left-4 z-20 w-[254px] sm:w-[272px] rounded-2xl border border-[#dfe1e7] dark:border-white/15 bg-white/90 dark:bg-[#101116]/90 backdrop-blur-xl p-4 shadow-2xl space-y-3" style=${{animationDelay:'1.2s'}}>
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"><${Ic} n="phone" c="w-4 h-4"/></span>
+              <div>
+                <div className="text-sm font-medium leading-tight">Mobile App</div>
+                <div className="font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400 mt-0.5">Android · 3.0 MB</div>
+              </div>
+            </div>
+            <a href="/MEMOIRE.apk" download="MEMOIRE.apk" onClick=${()=>playClickSound('pop')} className=${primary+' w-full inline-flex items-center justify-center gap-2 !py-2.5 !text-xs'}><${Ic} n="download" c="w-4 h-4"/>Download APK</a>
+            <p className="font-mono uppercase text-[10px] tracking-[0.14em] text-center text-zinc-400">Open APK to install</p>
           </div>
         </div></${Reveal}>
       </div>
     </section>
-    <section className="max-w-5xl mx-auto px-4 mt-28"><${Reveal}><div className="relative overflow-hidden rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-zinc-950 text-white p-10 sm:p-14 text-center shadow-2xl">
+    <section className="max-w-5xl mx-auto px-4 mt-28"><${Reveal}><div className="relative overflow-hidden rounded-3xl border border-[#dfe1e7]/80 dark:border-white/10 bg-[#090a0d] text-[#eef0f4] p-10 sm:p-14 text-center shadow-2xl">
       <div aria-hidden="true" className="absolute inset-0 glow"/>
-      <div className="relative"><h2 className="text-3xl sm:text-5xl font-bold tracking-tight">Ready when a thought<span className="font-serif-accent italic font-normal text-zinc-400"> arrives.</span></h2>
-      <p className="mt-3 text-zinc-400 max-w-md mx-auto text-sm sm:text-base">Open Memoire in your browser and write your first line—no setup required.</p>
-      <div className="mt-7"><${Btn} cls="rounded-full bg-white text-zinc-900 px-6 py-3 text-sm font-semibold hover:bg-zinc-100 inline-flex items-center gap-2 group" onClick=${()=>go('login')}>Open Studio ${arrow}</${Btn}></div></div>
+      <div className="relative"><h2 className="font-sans text-3xl sm:text-5xl font-medium tracking-tight">Ready when a thought<span className="font-serif italic font-normal text-[#aebcec]"> arrives.</span></h2>
+      <p className="mt-3 text-[#989ba5] max-w-md mx-auto text-sm sm:text-base">Open Memoire in your browser and write your first line—no setup required.</p>
+      <div className="mt-7"><${Btn} cls="rounded-full bg-[#eef0f4] text-[#090a0d] px-6 py-3 text-sm font-medium hover:bg-[#e8eeff] inline-flex items-center gap-2 group" onClick=${()=>go('login')}>Open Studio ${arrow}</${Btn}></div></div>
     </div></${Reveal}></section>
     <footer className="mt-28 pt-14 overflow-hidden border-t border-zinc-200/70 dark:border-white/[0.06]">
       <${Reveal}><div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-10">
@@ -639,12 +767,12 @@ function LoginView({go,onAuth}){
     finish({email:acc.email,name:acc.name,provider:'google'});
   };
   const call=[['zap','Zero Friction Jotting','Built to mimic the speed of your phone’s default notes app.'],['vault','Client-Side Vault','Protected data model with end-to-end local resilience.'],['music','Tactile Feedback','Subtle audio cues crafted for mindful writing flow.']];
-  const inp='w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-violet-500/30';
+  const inp='w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#586abd]/30';
   const sc=pwScore(pw);
   return h`<div className="min-h-screen grid lg:grid-cols-2">
     <div className="hidden lg:flex flex-col justify-between bg-zinc-900 text-white p-12 relative overflow-hidden"><div className="absolute inset-0 glow"/>
       <div className="relative flex items-center justify-between"><${Logo} dark=${true}/><button onClick=${()=>go('')} className="text-xs text-zinc-400 hover:text-white transition">← Back to home</button></div>
-      <div className="relative"><h1 className="text-4xl font-semibold tracking-tight leading-tight max-w-md">A dedicated space for the words that define your days.</h1>
+      <div className="relative"><h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.06] max-w-md">A dedicated space for the words that define <span className="italic">your days.</span></h1>
         <div className="mt-10 space-y-6 max-w-md">${call.map(([i,t,d])=>h`<div key=${t} className="flex gap-4"><div className="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-white/10"><${Ic} n=${i} c="w-5 h-5"/></div><div><div className="font-medium">${t}</div><div className="text-sm text-zinc-400">${d}</div></div></div>`)}</div></div>
       <div className="relative text-xs text-zinc-500">Where every fleeting thought finds its quiet sanctuary.</div></div>
     <div className="flex items-center justify-center p-6"><div className="w-full max-w-sm">
@@ -693,7 +821,7 @@ function LoginView({go,onAuth}){
         <p className="text-xs text-zinc-500 mb-4">Choose an account to continue to <span className="font-medium text-zinc-800 dark:text-zinc-200">MEMOIRE</span></p>
         ${!gCustom?h`<div className="space-y-2">
           ${gList.map(acc=>h`<button key=${acc.email} type="button" onClick=${()=>pickGoogle(acc)} className="w-full flex items-center gap-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-3 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition">
-            <span className="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 text-white text-xs font-semibold grid place-items-center shrink-0">${acc.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase()}</span>
+            <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4555a6] to-[#586abd] text-white text-xs font-semibold grid place-items-center shrink-0">${acc.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase()}</span>
             <div className="min-w-0 flex-1"><div className="text-sm font-medium truncate">${acc.name}</div><div className="text-xs text-zinc-400 truncate">${acc.email}</div></div>
           </button>`)}
           <button type="button" onClick=${()=>{playClickSound('click');setGCustom(true)}} className="w-full flex items-center gap-3 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-3 text-left text-sm text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition">
@@ -743,7 +871,7 @@ function NoteCard({n,onChange,onDelete}){
     <div className="flex items-center gap-0.5 mt-2 text-zinc-500">
       <${Btn} cls=${ib+(n.pinned?'text-amber-500':'')} aria-label=${n.pinned?'Unpin':'Pin'} title=${n.pinned?'Unpin':'Pin'} onClick=${()=>onChange({...n,text:txt,items,pinned:!n.pinned})}><${Ic} n="pin"/></${Btn}>
       <${Btn} cls=${ib+(n.check?'text-emerald-500':'')} aria-label="Checklist" title="Toggle checklist" type="pop" onClick=${toggleCheck}><${Ic} n="check"/></${Btn}>
-      <${Btn} cls=${ib+(palOpen?'text-violet-500':'')} aria-label="Color accent" title="Color accent" onClick=${()=>setPalOpen(!palOpen)}><${Ic} n="palette"/></${Btn}>
+      <${Btn} cls=${ib+(palOpen?'text-[#4555a6] dark:text-[#aebcec]':'')} aria-label="Color accent" title="Color accent" onClick=${()=>setPalOpen(!palOpen)}><${Ic} n="palette"/></${Btn}>
       <${Btn} cls=${ib+(copied?'text-emerald-500':'')} aria-label="Copy" title="Copy note" onClick=${()=>{try{navigator.clipboard.writeText(n.check?items.map(i=>(i.d?'[x] ':'[ ] ')+i.t).join('\n'):txt);setCopied(true);setTimeout(()=>setCopied(false),1400)}catch(e){}}}><${Ic} n="copy"/></${Btn}>
       ${copied&&h`<span className="text-[10px] text-emerald-500 font-medium ml-1">Copied</span>`}
       <span className="ml-auto text-[10px] text-zinc-400 mr-1 tabular-nums">${words}w</span>
@@ -782,7 +910,7 @@ function NotesStudio({notes,setNotes}){
       ${list.length?h`<div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 items-start">${list.map(n=>h`<${NoteCard} key=${n.id} n=${n} onChange=${u=>setNotes(notes.map(x=>x.id===u.id?u:x))} onDelete=${()=>remove(n)}/>`)}</div>`
         :h`<div className="text-center text-zinc-400 py-20 text-sm space-y-3"><p>${q||tag!=='All'?'No matching notes found.':'No notes here yet. Your quiet sanctuary awaits.'}</p>${(q||tag!=='All')&&h`<${Btn} cls=${ghost+' !py-1.5 !px-4 text-xs'} onClick=${()=>{setQ('');setTag('All')}}>Clear filters</${Btn}>`}</div>`}
     </div>
-    ${deleted&&h`<div role="status" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-sm shadow-xl"><span className="text-xs sm:text-sm">Note deleted</span><button type="button" onClick=${undo} className="font-semibold text-violet-400 dark:text-violet-600 hover:underline">Undo</button></div>`}
+    ${deleted&&h`<div role="status" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-sm shadow-xl"><span className="text-xs sm:text-sm">Note deleted</span><button type="button" onClick=${undo} className="font-semibold text-[#aebcec] dark:text-[#4555a6] hover:underline">Undo</button></div>`}
   </div>`;
 }
 
@@ -857,7 +985,7 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
         <span className="relative self-stretch w-10 sm:w-12"><${PullCord} up=${0}/></span>
         <div className="relative">
           <button type="button" onClick=${()=>{playClickSound('click');setMenu(!menu)}} aria-label="Account menu" className="flex items-center gap-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 p-0.5 sm:pl-1 sm:pr-2.5 sm:py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
-            <span className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 text-white text-xs font-semibold grid place-items-center">${initials}</span>
+            <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#4555a6] to-[#586abd] text-white text-xs font-semibold grid place-items-center">${initials}</span>
             <span className="hidden md:block text-xs font-medium max-w-[120px] truncate">${user.name||user.email}</span>
             ${user.provider==='google'&&h`<${GIcon} c="w-3.5 h-3.5"/>`}
           </button>
@@ -869,7 +997,7 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
             </div>
             <div className="py-2 border-b border-zinc-200/70 dark:border-zinc-800">
               <div className="px-2 text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Workspace</div>
-              ${['Personal Journal','Collaborative Workspace'].map(r=>h`<button key=${r} type="button" onClick=${()=>{playClickSound('click');onUpdateUser({...user,role:r});setMenu(false)}} className=${'w-full text-left px-2 py-1.5 rounded-lg text-xs flex items-center justify-between '+(user.role===r?'bg-violet-500/10 text-violet-600 dark:text-violet-400 font-medium':'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800')}>${r}${user.role===r&&h`<span>✓</span>`}</button>`)}
+              ${['Personal Journal','Collaborative Workspace'].map(r=>h`<button key=${r} type="button" onClick=${()=>{playClickSound('click');onUpdateUser({...user,role:r});setMenu(false)}} className=${'w-full text-left px-2 py-1.5 rounded-lg text-xs flex items-center justify-between '+(user.role===r?'bg-[#e8eeff] dark:bg-[#1e2335] text-[#4555a6] dark:text-[#aebcec] font-medium':'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800')}>${r}${user.role===r&&h`<span>✓</span>`}</button>`)}
             </div>
             <button type="button" onClick=${()=>{setMenu(false);onLogout()}} className="mt-2 w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition"><${Ic} n="out" c="w-3.5 h-3.5"/>Sign out</button>
           </div>`}
