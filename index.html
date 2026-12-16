@@ -34,8 +34,8 @@ html.dark .glow{background:radial-gradient(60% 50% at 50% 0%,rgba(174,188,236,.1
 .glass-card{box-shadow:0 1px 2px rgba(15,17,26,.04),0 12px 32px -12px rgba(15,17,26,.08),inset 0 1px 0 0 rgba(255,255,255,.7)}
 html.dark .glass-card{box-shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -16px rgba(0,0,0,.75),inset 0 1px 0 0 rgba(255,255,255,.06)}
 .card-aura{position:relative}
-.card-aura::after{content:"";position:absolute;left:12%;right:12%;bottom:-12px;height:24px;border-radius:9999px;background:radial-gradient(closest-side,rgba(88,106,189,.16),rgba(64,80,160,.06),transparent);filter:blur(14px);opacity:.55;z-index:-1;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
-html.dark .card-aura::after{background:radial-gradient(closest-side,rgba(174,188,236,.16),rgba(88,106,189,.06),transparent);opacity:.5}
+.card-aura::after{content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:32px;border-radius:9999px;background:radial-gradient(ellipse at center,rgba(88,106,189,.16) 0%,rgba(64,80,160,.05) 50%,transparent 75%);opacity:.7;z-index:-1;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+html.dark .card-aura::after{background:radial-gradient(ellipse at center,rgba(174,188,236,.16) 0%,rgba(88,106,189,.06) 50%,transparent 75%);opacity:.65}
 .card-aura:hover::after{opacity:.9;transform:translateY(2px) scaleX(1.04)}
 textarea{resize:none}
 @keyframes owdraw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
@@ -66,8 +66,8 @@ html.dark .ow-shimmer::after{background:linear-gradient(90deg,transparent,rgba(2
 .ow-fadeup{animation:owfadeup .35s cubic-bezier(.22,1,.36,1) both}
 @keyframes owglow{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 .ow-glow{animation:owglow 8s ease-in-out infinite}
-.rv-word{opacity:0;filter:blur(6px);transform:translate3d(0,10px,0);transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--d,0ms),filter .7s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .7s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
-.rv-word.in{opacity:1;filter:blur(0);transform:none}
+.rv-word{opacity:0;transform:translate3d(0,8px,0);transition:opacity .55s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.rv-word.in{opacity:1;transform:none}
 .spotlight{position:relative;overflow:hidden}
 .spotlight::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .45s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(88,106,189,.11),transparent 60%)}
 html.dark .spotlight::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(174,188,236,.13),transparent 60%)}
@@ -160,9 +160,25 @@ const P={
   user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
   mail:'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6',
   phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01',
-  monitor:'M3 4h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 21h8M12 17v4'
+  monitor:'M3 4h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 21h8M12 17v4',
+  snow:'M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07'
 };
 const Ic=({n,c='w-4 h-4'})=>h`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d=${P[n]}/></svg>`;
+const MiniSnowman=({c='w-7 h-7'})=>h`<svg aria-hidden="true" viewBox="0 0 36 40" className=${c+' shrink-0 select-none'}>
+  <ellipse cx="18" cy="36.5" rx="9" ry="2" fill="rgba(88,106,189,.18)"/>
+  <circle cx="18" cy="27" r="8.5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2"/>
+  <circle cx="18" cy="15.5" r="6" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2"/>
+  <rect x="11.5" y="9.2" width="13" height="2" rx="1" fill="#0f111a"/>
+  <rect x="13.5" y="3.5" width="9" height="6" rx="1.2" fill="#0f111a"/>
+  <rect x="13.5" y="7.8" width="9" height="1.5" fill="#586abd"/>
+  <path d="M13 20.5 Q18 22.5 23 20.5" fill="none" stroke="#586abd" strokeWidth="2.4" strokeLinecap="round"/>
+  <path d="M21 21 L22.5 25.5" fill="none" stroke="#586abd" strokeWidth="2" strokeLinecap="round"/>
+  <circle cx="16" cy="14.5" r=".9" fill="#0f111a"/>
+  <circle cx="20" cy="14.5" r=".9" fill="#0f111a"/>
+  <polygon points="18,15.6 22,16.5 18,17.2" fill="#f59e0b"/>
+  <circle cx="18" cy="25.5" r=".9" fill="#4555a6"/>
+  <circle cx="18" cy="29.5" r=".9" fill="#4555a6"/>
+</svg>`;
 const LOGO_DEF={bg:'#090a0d',m:'#aebcec',l:'M'};
 const useLogo=()=>LOGO_DEF;
 const Logo=({compact=false})=>{const c=useLogo();return h`<span className="inline-flex items-center gap-2 font-semibold tracking-[.18em] text-sm shrink-0"><span className="grid place-items-center min-w-8 h-8 px-1 rounded-xl font-bold text-base ring-1 ring-white/15" style=${{background:c.bg,color:c.m,boxShadow:'0 0 14px '+c.m+'55'}}>${(c.l||'M').toUpperCase()==='M'?h`<svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-label="M"><circle cx="6" cy="5.5" r="2"/><rect x="4" y="9" width="4" height="11" rx=".8"/><rect x="16" y="4" width="4" height="16" rx=".8"/><polygon points="8,9 12,14 16,9 16,14 12,19 8,14"/></svg>`:c.l}</span><span className=${compact?'hidden sm:inline':''}>MEMOIRE</span></span>`};
@@ -238,7 +254,7 @@ function DockItem({it}){
     <span className="hidden sm:inline">${it.label}</span><${Ic} n=${it.icon} c="w-3.5 h-3.5"/></button>`;
   return h`<button aria-label=${it.label} onClick=${()=>{playClickSound('click');it.onClick()}} onMouseEnter=${()=>setTip(true)} onMouseLeave=${()=>setTip(false)} onFocus=${()=>setTip(true)} onBlur=${()=>setTip(false)}
     className="press relative w-8 h-8 sm:w-9 sm:h-9 grid place-items-center rounded-full text-zinc-500 dark:text-zinc-400 hover:text-[#4555a6] dark:hover:text-[#aebcec] hover:bg-[#e8eeff]/80 dark:hover:bg-[#1e2335] hover:scale-105 transition-all duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#586abd]/70">
-    <${Ic} n=${it.icon} c="w-4 h-4"/>
+    ${it.snowman?h`<span className=${'transition-opacity duration-200 '+(it.active?'opacity-100':'opacity-45 grayscale')}><${MiniSnowman} c="w-5 h-5"/></span>`:h`<${Ic} n=${it.icon} c="w-4 h-4"/>`}
     <span className=${'pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#dfe1e7] dark:border-white/10 bg-[#0f111a] text-[#f9fafc] dark:bg-[#eef0f4] dark:text-[#090a0d] px-2.5 py-1 font-mono uppercase text-[10px] tracking-[0.12em] shadow-lg transition-all duration-150 '+(tip?'opacity-100 translate-y-0':'opacity-0 translate-y-1')}>${it.label}</span></button>`;
 }
 function FloatingDock({items}){
@@ -336,7 +352,7 @@ function PullCord({up=0}){
 /* ---------- Landing ---------- */
 function Workflow(){
   const steps=[['Jot instantly','Type a line into the quick bar and press Enter.','Saved in 0.04s'],['Tag & Pin','Sort by tag and pin the notes you reach for most.','Ideas · Pinned'],['Seamlessly Recall anywhere','Search, filter and find it again on any device.','Search “lamp” → 1 note']];
-  const [a,setA]=useState(0),[prog,setProg]=useState(0),[hit,setHit]=useState(false),refs=useRef([]),trackRef=useRef(null),prevStep=useRef(-1);
+  const [a,setA]=useState(0),[hit,setHit]=useState(false),refs=useRef([]),trackRef=useRef(null),fillRef=useRef(null),ballRef=useRef(null),prevStep=useRef(-1);
   useEffect(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setA(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});refs.current.forEach(el=>el&&io.observe(el));return()=>io.disconnect()},[]);
   useEffect(()=>{
     if(prevStep.current===-1){prevStep.current=a;return}
@@ -345,12 +361,13 @@ function Workflow(){
   useEffect(()=>{
     let raf=0;
     const upd=()=>{raf=0;const el=trackRef.current;if(!el)return;const r=el.getBoundingClientRect(),mid=innerHeight*.5;
-      const p=Math.max(0,Math.min(1,(mid-r.top)/Math.max(1,r.height)));setProg(p)};
+      const pct=(Math.max(0,Math.min(1,(mid-r.top)/Math.max(1,r.height)))*100).toFixed(2)+'%';
+      if(fillRef.current)fillRef.current.style.height=pct;
+      if(ballRef.current)ballRef.current.style.top=pct};
     const on=()=>{if(!raf)raf=requestAnimationFrame(upd)};
     upd();addEventListener('scroll',on,{passive:true});addEventListener('resize',on,{passive:true});
     return()=>{cancelAnimationFrame(raf);removeEventListener('scroll',on);removeEventListener('resize',on)};
   },[]);
-  const pct=(prog*100).toFixed(2)+'%';
   return h`<section id="workflow" className="max-w-5xl mx-auto px-4 mt-28">
     <div className="text-center mb-12"><${Reveal}><span className=${pill}>Workflow</span></${Reveal}><h2 className="mt-4 font-sans text-3xl font-medium tracking-tight"><${Words} text="Three steps. No ceremony." d=${100}/></h2></div>
     <div className="grid md:grid-cols-2 gap-10">
@@ -359,8 +376,8 @@ function Workflow(){
           <div className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-400">0${i+1} / 03</div><div><div className="text-5xl font-medium tracking-tight">${t.split(' ')[0]}</div><div className="mt-3 inline-block rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 font-mono uppercase text-[11px] tracking-[0.15em]">${m}</div></div></div>`)}</div></div>
       <div ref=${trackRef} className="relative pl-9 sm:pl-11">
         <div aria-hidden="true" className="absolute left-3 sm:left-4 top-8 bottom-8 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800">
-          <div className="w-full rounded-full bg-zinc-900 dark:bg-white" style=${{height:pct}}/>
-          <div className=${'absolute left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out '+(hit?'scale-115':'scale-100')} style=${{top:pct}}>
+          <div ref=${fillRef} className="w-full rounded-full bg-zinc-900 dark:bg-white" style=${{height:'0%'}}/>
+          <div ref=${ballRef} className=${'absolute left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out '+(hit?'scale-115':'scale-100')} style=${{top:'0%'}}>
             <span className=${'relative block w-3.5 h-3.5 rounded-full bg-[#586abd] dark:bg-[#aebcec] ring-4 ring-[#f9fafc] dark:ring-[#090a0d] transition-shadow duration-300 '+(hit?'shadow-[0_0_18px_4px_rgba(88,106,189,0.5)]':'shadow-[0_0_10px_1px_rgba(88,106,189,0.3)]')}/>
           </div>
         </div>
@@ -370,12 +387,11 @@ function Workflow(){
     </div></section>`;
 }
 
-function LandingView({go,theme,setTheme,muted,setMuted}){
-  const [scrolled,setScrolled]=useState(false),[show,setShow]=useState(true),[scrollPct,setScrollPct]=useState(0),[heroTilt,setHeroTilt]=useState(()=>RM()?0:1);
+function LandingView({go,theme,setTheme,muted,setMuted,snow,setSnow}){
+  const [scrolled,setScrolled]=useState(false),[show,setShow]=useState(true),progRef=useRef(null);
   const [mockTag,setMockTag]=useState('All'),[toast,setToast]=useState(''),[mockMenu,setMockMenu]=useState('desk');
   useEffect(()=>{let raf=0,last=0;const f=()=>{raf=0;const y=scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-      document.documentElement.style.setProperty('--sy',y);setScrollPct(Math.min(100,y/max*100));
-      setHeroTilt(RM()?0:Math.max(0,1-y/360));
+      if(progRef.current)progRef.current.style.transform='scaleX('+Math.min(1,y/max).toFixed(4)+')';
       setScrolled(s=>s===(y>24)?s:y>24);if(y<24)setShow(true);else if(y>last+6)setShow(false);else if(y<last-6)setShow(true);last=y};
     const on=()=>{if(!raf)raf=requestAnimationFrame(f)};f();addEventListener('scroll',on,{passive:true});return()=>removeEventListener('scroll',on)},[]);
   useEffect(()=>{if(RM())return;const onMove=e=>{const c=e.target&&e.target.closest&&e.target.closest('.spotlight');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')};
@@ -401,13 +417,11 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
   const arrow=h`<${Ic} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"/>`;
   const popToast=msg=>{setToast(msg);setTimeout(()=>setToast(''),2200)};
   return h`<div className="relative overflow-x-hidden">
-    <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-50 opacity-[0.025] dark:opacity-[0.04]"/>
-    <div aria-hidden="true" className="fixed top-0 left-0 z-50 h-[2px] bg-zinc-900 dark:bg-white transition-[width] duration-75" style=${{width:scrollPct+'%'}}/>
+    <div ref=${progRef} aria-hidden="true" className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-[#4555a6] dark:bg-[#aebcec] origin-left will-change-transform" style=${{transform:'scaleX(0)'}}/>
     <div className="ascora-aurora absolute inset-x-0 top-0 h-[560px] glow pointer-events-none"/>
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="ascora-drift-1 absolute -top-28 left-[12%] w-[420px] h-[420px] rounded-full blur-3xl opacity-45 dark:opacity-35" style=${{background:'radial-gradient(closest-side,rgba(88,106,189,.34),rgba(58,83,141,.10) 55%,transparent)'}}/>
-      <div className="ascora-drift-2 absolute top-[38%] -right-24 w-[460px] h-[460px] rounded-full blur-3xl opacity-35 dark:opacity-30" style=${{background:'radial-gradient(closest-side,rgba(174,188,236,.32),rgba(88,106,189,.14) 55%,transparent)'}}/>
-      <div className="ascora-spin absolute bottom-[-140px] left-[22%] w-[520px] h-[520px] rounded-full blur-3xl opacity-25 dark:opacity-30 ascora-conic"/>
+      <div className="ascora-drift-1 absolute -top-28 left-[10%] w-[520px] h-[520px] rounded-full opacity-55 dark:opacity-45 will-change-transform" style=${{background:'radial-gradient(circle,rgba(88,106,189,.20) 0%,rgba(58,83,141,.07) 42%,transparent 70%)'}}/>
+      <div className="ascora-drift-2 absolute top-[36%] -right-24 w-[560px] h-[560px] rounded-full opacity-45 dark:opacity-35 will-change-transform" style=${{background:'radial-gradient(circle,rgba(174,188,236,.20) 0%,rgba(88,106,189,.08) 42%,transparent 70%)'}}/>
     </div>
     <div className="h-16"/>
     <nav className="fixed inset-x-0 top-3 z-30 flex justify-center px-3 pointer-events-none" aria-label="Main">
@@ -417,16 +431,17 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
         <div className="hidden md:flex gap-5 text-sm font-medium text-zinc-500">${nav.map(n=>h`<a key=${n} href=${'#'+n.toLowerCase()} onClick=${e=>{e.preventDefault();playClickSound('click');document.getElementById(n.toLowerCase()).scrollIntoView({behavior:RM()?'auto':'smooth'})}} className=${link}>${n}</a>`)}</div>
         <span className="hidden md:block w-px h-5 bg-zinc-200 dark:bg-zinc-800 mx-1"/>
         <${Btn} cls="hidden sm:block p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900" onClick=${()=>setMuted(!muted)} aria-label="Sound"><${Ic} n=${muted?'mute':'vol'}/></${Btn}>
+        <${Btn} cls=${'hidden sm:block p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900 transition '+(snow?'opacity-100':'opacity-45 grayscale')} onClick=${()=>setSnow(!snow)} aria-label="Winter snow" title=${snow?'Turn snow off':'Turn snow on'}><${MiniSnowman} c="w-5 h-5"/></${Btn}>
         <span className="relative self-stretch w-12"><${PullCord} up=${21}/></span>
         <${Btn} cls="hidden sm:block relative text-sm px-3.5 py-2 rounded-full border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 overflow-hidden" onClick=${()=>go('login')}>Sign In</${Btn}>
         <${Btn} cls=${primary+' !py-2'} onClick=${()=>go('login')}>Open Studio</${Btn}>
       </div></nav>
     <section className="relative max-w-4xl mx-auto px-4 pt-16 pb-12 text-center">
       <${RippleGrid}/>
-      <${Reveal}><span className=${pill}>Memoire 2.4 · Local-first notes</span></${Reveal}>
+      <${Reveal}><span className=${pill}><${Ic} n="snow" c="w-3 h-3"/>Memoire 2.4 · Winter Edition</span></${Reveal}>
       <${Reveal} d=${120} cls="mt-6 mx-auto h-24 sm:h-32 max-w-2xl"><div role="img" aria-label="Memoire" className="h-full"><${TextHoverEffect} text="MEMOIRE"/></div></${Reveal}>
-      <h1 className="mt-6 uppercase text-3xl sm:text-5xl md:text-[58px] leading-[1.04] max-w-4xl mx-auto" style=${{fontFamily:'"Inter Tight", -apple-system, sans-serif',letterSpacing:'-0.03em',fontWeight:'600'}}>
-        <span className="bg-gradient-to-b from-[#0f111a] via-[#0f111a] to-[#0f111a]/70 dark:from-white dark:via-[#eef0f4] dark:to-[#eef0f4]/65 bg-clip-text text-transparent"><${Words} text="Quiet your mind. Capture your world" d=${240}/></span>
+      <h1 className="mt-6 uppercase text-3xl sm:text-5xl md:text-[58px] leading-[1.04] max-w-4xl mx-auto text-[#0f111a] dark:text-[#eef0f4]" style=${{fontFamily:'"Inter Tight", -apple-system, sans-serif',letterSpacing:'-0.03em',fontWeight:'600'}}>
+        <${Words} text="Quiet your mind. Capture your world" d=${160}/>
         <span className="text-[#4555a6] dark:text-[#aebcec] ml-2.5">in words.</span>
       </h1>
       <${Reveal} d=${700}><p className="mt-5 text-zinc-500 dark:text-zinc-400 text-lg font-normal max-w-xl mx-auto leading-relaxed">Open a blank note, write what’s on your mind, and close the tab. Everything stays on your device—searchable, quiet, and yours.</p></${Reveal}>
@@ -436,7 +451,7 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
       <p className="mt-5 font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400">No ads · Works offline · Export JSON anytime</p></${Reveal}>
     </section>
     <section id="download" className="relative max-w-6xl mx-auto px-4 mt-6">
-      <div aria-hidden="true" className="ascora-spin pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[380px] rounded-full blur-3xl opacity-30 dark:opacity-45 ascora-conic -z-10"/>
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[420px] rounded-full opacity-50 dark:opacity-60 -z-10" style=${{background:'radial-gradient(ellipse,rgba(88,106,189,.18) 0%,rgba(174,188,236,.08) 45%,transparent 72%)'}}/>
       <div className="text-center mb-12">
         <${Reveal}><span className=${pill}>Apps</span></${Reveal}>
         <h2 className="mt-4 font-sans text-3xl sm:text-4xl font-medium tracking-tight"><${Words} text="Take Memoire everywhere." d=${100}/></h2>
@@ -522,7 +537,7 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
               </div>
             </div>
           </div>
-          <div className="ascora-float spotlight relative sm:absolute sm:bottom-0 sm:right-0 -mt-12 sm:mt-0 mx-3 sm:mx-0 z-20 sm:w-[300px] rounded-2xl border border-[#dfe1e7] dark:border-white/15 bg-white/90 dark:bg-[#101116]/90 backdrop-blur-xl p-4 shadow-2xl space-y-3">
+          <div className="spotlight relative sm:absolute sm:bottom-0 sm:right-0 -mt-12 sm:mt-0 mx-3 sm:mx-0 z-20 sm:w-[300px] rounded-2xl border border-[#dfe1e7] dark:border-white/15 bg-white/95 dark:bg-[#101116]/95 p-4 shadow-2xl hover:-translate-y-1 transition-transform duration-200 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"><${Ic} n="monitor" c="w-4 h-4"/></span>
@@ -531,6 +546,7 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
                   <div className="font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400 mt-0.5">Windows · 235 KB</div>
                 </div>
               </div>
+              <${MiniSnowman} c="w-7 h-7"/>
             </div>
             <a href="/MEMOIRE-Windows.zip" download="MEMOIRE-Windows.zip" onClick=${()=>playClickSound('pop')} className=${primary+' w-full inline-flex items-center justify-center gap-2 !py-2.5 !text-xs'}><${Ic} n="download" c="w-4 h-4"/>Download EXE</a>
             <p className="font-mono uppercase text-[10px] tracking-[0.14em] text-center text-zinc-400">Extract zip & launch MEMOIRE.exe</p>
@@ -585,13 +601,16 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
               <span className="w-24 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700"/>
             </div>
           </div>
-          <div className="ascora-float spotlight absolute bottom-0 left-1 sm:-left-4 z-20 w-[254px] sm:w-[272px] rounded-2xl border border-[#dfe1e7] dark:border-white/15 bg-white/90 dark:bg-[#101116]/90 backdrop-blur-xl p-4 shadow-2xl space-y-3" style=${{animationDelay:'1.2s'}}>
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"><${Ic} n="phone" c="w-4 h-4"/></span>
-              <div>
-                <div className="text-sm font-medium leading-tight">Mobile App</div>
-                <div className="font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400 mt-0.5">Android · 3.0 MB</div>
+          <div className="spotlight absolute bottom-0 left-1 sm:-left-4 z-20 w-[254px] sm:w-[272px] rounded-2xl border border-[#dfe1e7] dark:border-white/15 bg-white/95 dark:bg-[#101116]/95 p-4 shadow-2xl hover:-translate-y-1 transition-transform duration-200 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 grid place-items-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"><${Ic} n="phone" c="w-4 h-4"/></span>
+                <div>
+                  <div className="text-sm font-medium leading-tight">Mobile App</div>
+                  <div className="font-mono uppercase text-[11px] tracking-[0.15em] text-zinc-400 mt-0.5">Android · 3.0 MB</div>
+                </div>
               </div>
+              <${MiniSnowman} c="w-7 h-7"/>
             </div>
             <a href="/MEMOIRE.apk" download="MEMOIRE.apk" onClick=${()=>playClickSound('pop')} className=${primary+' w-full inline-flex items-center justify-center gap-2 !py-2.5 !text-xs'}><${Ic} n="download" c="w-4 h-4"/>Download APK</a>
             <p className="font-mono uppercase text-[10px] tracking-[0.14em] text-center text-zinc-400">Open APK to install</p>
@@ -671,7 +690,7 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
     </div></${Reveal}></section>
     <footer className="mt-28 pt-14 overflow-hidden border-t border-zinc-200/70 dark:border-white/[0.06]">
       <${Reveal}><div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-10">
-        <div><${Logo}/><p className="mt-6 text-zinc-500 text-sm">Copyright © 2026 Memoire</p><p className="mt-1 text-zinc-500 text-xs">Local-first notebook · Built for quiet writing</p></div>
+        <div><${Logo}/><p className="mt-6 text-zinc-500 text-sm">Copyright © 2026 Memoire</p><p className="mt-1 text-zinc-500 text-xs inline-flex items-center gap-2">Local-first notebook · Built for quiet writing <${MiniSnowman} c="w-5 h-5"/></p></div>
         <div className="grid grid-cols-3 gap-x-8 sm:gap-x-16 text-sm text-zinc-600 dark:text-zinc-400">
           ${[['Features','Philosophy','Workflow'],['Privacy','Terms','Export'],['Open App','Sandbox','Analytics']].map((col,i)=>h`<div key=${i} className="flex flex-col gap-4">${col.map(l=>h`<a key=${l} href="#" onClick=${e=>{e.preventDefault();playClickSound('click');if(l==='Features'||l==='Philosophy'||l==='Workflow'||l==='Analytics')document.getElementById(l.toLowerCase()).scrollIntoView({behavior:RM()?'auto':'smooth'});else if(l==='Open App'||l==='Sandbox')go('login');else popToast(l+' — data stays on your device')}} className=${'w-fit '+link}>${l}</a>`)}</div>`)}
         </div></div></${Reveal}>
@@ -688,6 +707,7 @@ function LandingView({go,theme,setTheme,muted,setMuted}){
       {label:'Analytics',icon:'chart',onClick:()=>document.getElementById('analytics').scrollIntoView({behavior:RM()?'auto':'smooth'})},
       {sep:true},
       {label:muted?'Unmute':'Mute',icon:muted?'mute':'vol',onClick:()=>setMuted(!muted)},
+      {label:snow?'Snow off':'Winter snow',icon:'snow',snowman:true,active:snow,onClick:()=>setSnow(!snow)},
       {label:theme==='dark'?'Light mode':'Dark mode',icon:theme==='dark'?'sun':'moon',onClick:()=>setTheme(theme==='dark'?'light':'dark')},
       {label:'Open Studio',icon:'arrow',cta:true,onClick:()=>go('login')}]}/>
   </div>`;
@@ -967,7 +987,7 @@ function Telemetry({notes}){
       return h`<div key=${t}><div className="flex justify-between text-xs text-zinc-500 mb-1"><span>${t}</span><span>${c} · ${p}%</span></div><div className="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden"><div className="h-full rounded-full bg-zinc-800 dark:bg-zinc-200 transition-all duration-500" style=${{width:p+'%'}}/></div></div>`})}</div></div></div>`;
 }
 
-function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted}){
+function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted,snow,setSnow}){
   const nKey='ow:notes:'+(user.email||'guest@memoire.app');
   const [notes,setNotesRaw]=useState(()=>store.get(nKey,null)||(user.email==='guest@memoire.app'?store.get('ow:notes',null):null)||seed());
   const [view,setView]=useState('notes'),[menu,setMenu]=useState(false),[syncState,setSyncState]=useState('local'),[syncErr,setSyncErr]=useState('');
@@ -1017,6 +1037,7 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
       <div className="flex items-center gap-1 shrink-0">
         ${isCloud&&h`<button type="button" onClick=${loadCloud} title=${syncErr||'Refresh from cloud'} className=${'hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition '+(syncState==='error'?'border-rose-500/40 text-rose-500':'border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900')}><span className=${'w-1.5 h-1.5 rounded-full '+(syncState==='syncing'?'bg-amber-400 animate-pulse':syncState==='error'?'bg-rose-500':'bg-emerald-500')}/>${syncState==='syncing'?'Syncing…':syncState==='error'?'Sync error · Retry':'Cloud synced'}</button>`}
         <${Btn} cls="hidden sm:block p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900" onClick=${()=>setMuted(!muted)} aria-label="Sound"><${Ic} n=${muted?'mute':'vol'}/></${Btn}>
+        <${Btn} cls=${'hidden sm:block p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900 transition '+(snow?'opacity-100':'opacity-45 grayscale')} onClick=${()=>setSnow(!snow)} aria-label="Winter snow" title=${snow?'Turn snow off':'Turn snow on'}><${MiniSnowman} c="w-5 h-5"/></${Btn}>
         <span className="relative self-stretch w-10 sm:w-12"><${PullCord} up=${0}/></span>
         <div className="relative">
           <button type="button" onClick=${()=>{playClickSound('click');setMenu(!menu)}} aria-label="Account menu" className="flex items-center gap-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 p-0.5 sm:pl-1 sm:pr-2.5 sm:py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
@@ -1060,6 +1081,35 @@ function Intro({onDone}){
     </div></div>`;
 }
 
+/* ---------- Winter Snowfall Canvas ---------- */
+function WinterSnow({active,theme}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const c=ref.current;if(!c||!active||RM())return;
+    const ctx=c.getContext('2d');if(!ctx)return;
+    let raf=0,w=0,h=0;
+    const resize=()=>{w=window.innerWidth;h=window.innerHeight;c.width=w;c.height=h;c.style.width=w+'px';c.style.height=h+'px'};
+    resize();
+    const flakes=Array.from({length:34},()=>({x:Math.random()*w,y:Math.random()*h,r:1.2+Math.random()*2.2,vy:0.35+Math.random()*0.7,vx:(Math.random()-0.5)*0.22,ph:Math.random()*Math.PI*2,o:0.28+Math.random()*0.48}));
+    const tick=()=>{
+      ctx.clearRect(0,0,w,h);
+      const col=theme==='dark'?'226,236,255':'88,106,189';
+      for(const f of flakes){
+        f.ph+=0.015;f.y+=f.vy;f.x+=f.vx+Math.sin(f.ph)*0.32;
+        if(f.y>h+8){f.y=-8;f.x=Math.random()*w}
+        if(f.x>w+8)f.x=-8;else if(f.x<-8)f.x=w+8;
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=`rgba(${col},${f.o})`;ctx.fill();
+      }
+      raf=requestAnimationFrame(tick);
+    };
+    raf=requestAnimationFrame(tick);
+    addEventListener('resize',resize);
+    return()=>{cancelAnimationFrame(raf);removeEventListener('resize',resize)};
+  },[active,theme]);
+  if(!active||RM())return null;
+  return h`<canvas ref=${ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-40"/>`;
+}
+
 /* ---------- App ---------- */
 function App(){
   const hasCb=()=>location.search.includes('code=')||location.hash.includes('access_token=')||location.hash.includes('error_description=');
@@ -1068,6 +1118,7 @@ function App(){
   const [authBusy,setAuthBusy]=useState(()=>hasCb());
   const [theme,setTheme]=useState(()=>store.get('ow:theme',null)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
   const [muted,setMuted]=useState(()=>store.get('ow:muted',false));
+  const [snow,setSnow]=useState(()=>store.get('ow:snow',true));
   const [intro,setIntro]=useState(()=>!location.hash.replace('#','')&&!hasCb());
   useEffect(()=>{const f=()=>setRoute(location.hash.replace('#','')||'');addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>{
@@ -1093,13 +1144,15 @@ function App(){
   },[]);
   useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');store.set('ow:theme',theme)},[theme]);
   useEffect(()=>{_muted=muted;store.set('ow:muted',muted)},[muted]);
+  useEffect(()=>{store.set('ow:snow',snow)},[snow]);
   useEffect(()=>{const f=e=>setTheme(e.detail);addEventListener('ow-theme',f);return()=>removeEventListener('ow-theme',f)},[]);
   const go=r=>{location.hash=r;setRoute(r);window.scrollTo(0,0)};
-  const common={theme,setTheme,muted,setMuted};
+  const common={theme,setTheme,muted,setMuted,snow,setSnow};
+  const snowEl=h`<${WinterSnow} active=${snow} theme=${theme}/>`;
   if(authBusy)return h`<div className="min-h-screen grid place-items-center text-sm text-zinc-500">Completing sign-in…</div>`;
-  if(user&&(route==='login'||route==='app'))return h`<${DashboardView} user=${user} onUpdateUser=${u=>{store.set('ow:user',u);setUser(u)}} ...${common} onLogout=${()=>{const sb=getSb();if(sb)sb.auth.signOut();store.set('ow:user',null);setUser(null);go('')}}/>`;
-  if(route==='app'&&!user||route==='login')return h`<${LoginView} go=${go} onAuth=${u=>{store.set('ow:user',u);setUser(u);go('app')}}/>`;
-  return h`<${React.Fragment}>${intro&&h`<${Intro} onDone=${()=>setIntro(false)}/>`}<${LandingView} go=${r=>go(user&&r==='login'?'app':r)} ...${common}/></${React.Fragment}>`;
+  if(user&&(route==='login'||route==='app'))return h`<${React.Fragment}>${snowEl}<${DashboardView} user=${user} onUpdateUser=${u=>{store.set('ow:user',u);setUser(u)}} ...${common} onLogout=${()=>{const sb=getSb();if(sb)sb.auth.signOut();store.set('ow:user',null);setUser(null);go('')}}/></${React.Fragment}>`;
+  if(route==='app'&&!user||route==='login')return h`<${React.Fragment}>${snowEl}<${LoginView} go=${go} onAuth=${u=>{store.set('ow:user',u);setUser(u);go('app')}}/></${React.Fragment}>`;
+  return h`<${React.Fragment}>${snowEl}${intro&&h`<${Intro} onDone=${()=>setIntro(false)}/>`}<${LandingView} go=${r=>go(user&&r==='login'?'app':r)} ...${common}/></${React.Fragment}>`;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
