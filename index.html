@@ -124,8 +124,25 @@ function getSb(){
   }
   return window._owSb;
 }
-const toRow=(n,uid)=>({id:n.id,user_id:uid,text:n.text||'',tag:n.tag||'Quick Thoughts',color:n.color||'default',pinned:!!n.pinned,is_check:!!n.check,items:n.items||[],created_at:n.created||Date.now(),updated_at:n.updated||Date.now()});
-const fromRow=r=>({id:r.id,text:r.text||'',tag:r.tag||'Quick Thoughts',color:r.color||'default',pinned:!!r.pinned,check:!!r.is_check,items:Array.isArray(r.items)?r.items:[],created:r.created_at,updated:r.updated_at});
+const toRow=(n,uid)=>{
+  const meta={};
+  if(n.title)meta.title=n.title;
+  if(n.folder)meta.folder=n.folder;
+  if(n.archived)meta.archived=true;
+  if(n.deletedAt)meta.deletedAt=n.deletedAt;
+  if(n.locked)meta.locked=true;
+  if(n.style&&Object.keys(n.style).length)meta.style=n.style;
+  if(n.attachments&&n.attachments.length)meta.attachments=n.attachments;
+  const rawItems=[...(n.items||[])];
+  if(Object.keys(meta).length)rawItems.push({__meta:1,...meta});
+  return {id:n.id,user_id:uid,text:n.text||'',tag:n.tag||'Quick Thoughts',color:n.color||'default',pinned:!!n.pinned,is_check:!!n.check,items:rawItems,created_at:n.created||Date.now(),updated_at:n.updated||Date.now()};
+};
+const fromRow=r=>{
+  const arr=Array.isArray(r.items)?r.items:[];
+  const m=arr.find(x=>x&&x.__meta)||{};
+  const items=arr.filter(x=>!(x&&x.__meta));
+  return {id:r.id,title:m.title||'',text:r.text||'',tag:r.tag||'Quick Thoughts',folder:m.folder||'',color:r.color||'default',pinned:!!r.pinned,archived:!!m.archived,deletedAt:m.deletedAt||0,locked:!!m.locked,style:m.style||{},attachments:Array.isArray(m.attachments)?m.attachments:[],check:!!r.is_check,items,created:r.created_at,updated:r.updated_at};
+};
 
 /* ---------- Icons ---------- */
 const P={
@@ -161,7 +178,13 @@ const P={
   mail:'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6',
   phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01',
   monitor:'M3 4h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 21h8M12 17v4',
-  snow:'M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07'
+  snow:'M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07',
+  archive:'M21 8v13H3V8M1 3h22v5H1zM10 12h4',
+  lock:'M5 11h14v10H5zM7 11V7a5 5 0 0 1 10 0v4',
+  unlock:'M5 11h14v10H5zM7 11V7a5 5 0 0 1 9.9-1',
+  folder:'M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z',
+  paperclip:'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48',
+  restore:'M3 7v6h6M21 17a9 9 0 0 0-15-6.7L3 13'
 };
 const Ic=({n,c='w-4 h-4'})=>h`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d=${P[n]}/></svg>`;
 const MiniSnowman=({c='w-7 h-7'})=>h`<svg aria-hidden="true" viewBox="0 0 36 40" className=${c+' shrink-0 select-none'}>
@@ -190,7 +213,10 @@ const TAGS=['Quick Thoughts','Personal','Ideas','Daily List'];
 const COLORS=[
   {id:'default',label:'Default',dot:'bg-zinc-400',card:'bg-white dark:bg-zinc-900/60',border:'border-zinc-200/80 dark:border-zinc-800',pin:'border-zinc-400 dark:border-zinc-600'},
   {id:'stone',label:'Stone',dot:'bg-zinc-600 dark:bg-zinc-300',card:'bg-zinc-50 dark:bg-zinc-900',border:'border-zinc-300/80 dark:border-zinc-700',pin:'border-zinc-500 dark:border-zinc-500'},
-  {id:'violet',label:'Blue',dot:'bg-[#586abd]',card:'bg-[#e8eeff]/50 dark:bg-[#1e2335]/40',border:'border-[#586abd]/35 dark:border-[#aebcec]/30',pin:'border-[#586abd] dark:border-[#aebcec]'}
+  {id:'violet',label:'Blue',dot:'bg-[#586abd]',card:'bg-[#e8eeff]/50 dark:bg-[#1e2335]/40',border:'border-[#586abd]/35 dark:border-[#aebcec]/30',pin:'border-[#586abd] dark:border-[#aebcec]'},
+  {id:'sage',label:'Sage',dot:'bg-emerald-500',card:'bg-emerald-50/45 dark:bg-emerald-950/20',border:'border-emerald-200/80 dark:border-emerald-800/40',pin:'border-emerald-500/70'},
+  {id:'amber',label:'Amber',dot:'bg-amber-500',card:'bg-amber-50/50 dark:bg-amber-950/20',border:'border-amber-200/80 dark:border-amber-800/40',pin:'border-amber-500/70'},
+  {id:'rose',label:'Rose',dot:'bg-rose-500',card:'bg-rose-50/45 dark:bg-rose-950/20',border:'border-rose-200/80 dark:border-rose-800/40',pin:'border-rose-500/70'}
 ];
 
 /* ---------- Text Hover Effect (Aceternity-style, no motion lib) ---------- */
@@ -927,72 +953,250 @@ const seed=()=>{const d=Date.now(),D=864e5;return [
 const wc=n=>((n.check?n.items.map(i=>i.t).join(' '):n.text).trim().match(/\S+/g)||[]).length;
 const relTime=ts=>{const s=Math.max(0,Math.floor((Date.now()-ts)/1e3));if(s<60)return 'Just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const hr=Math.floor(m/60);if(hr<24)return hr+'h ago';const d=Math.floor(hr/24);return d<30?d+'d ago':new Date(ts).toLocaleDateString()};
 
-function NoteCard({n,onChange,onDelete}){
-  const [txt,setTxt]=useState(n.text),[items,setItems]=useState(n.items),[saved,setSaved]=useState(true),[copied,setCopied]=useState(false),[palOpen,setPalOpen]=useState(false);
-  const first=useRef(true),itemRefs=useRef([]),areaRef=useRef(null);
+function NoteCard({n,folders,onChange,onDelete,onArchive,onRestore,onLockToggle,onNotify}){
+  const [title,setTitle]=useState(n.title||''),[txt,setTxt]=useState(n.text),[items,setItems]=useState(n.items),[saved,setSaved]=useState(true),[copied,setCopied]=useState(false),[palOpen,setPalOpen]=useState(false);
+  const first=useRef(true),itemRefs=useRef([]),areaRef=useRef(null),fileRef=useRef(null);
+  const st=n.style||{},atts=n.attachments||[];
   useEffect(()=>{if(n.isNew&&areaRef.current)areaRef.current.focus()},[]);
   useEffect(()=>{if(first.current){first.current=false;return}setSaved(false);
-    const t=setTimeout(()=>{onChange({...n,text:txt,items,isNew:false,updated:Date.now()});setSaved(true)},350);return()=>clearTimeout(t)},[txt,items]);
+    const t=setTimeout(()=>{onChange({...n,title,text:txt,items,isNew:false,updated:Date.now()});setSaved(true)},350);return()=>clearTimeout(t)},[title,txt,items]);
   const toggleCheck=()=>{playClickSound('pop');
-    if(!n.check){const it=txt.split('\n').filter(l=>l.trim()).map(t=>({t,d:false}));const nx=it.length?it:[{t:'',d:false}];setItems(nx);onChange({...n,check:true,items:nx,text:txt,updated:Date.now()})}
-    else{const t=items.map(i=>i.t).join('\n');setTxt(t);onChange({...n,check:false,text:t,items,updated:Date.now()})}};
+    if(!n.check){const it=txt.split('\n').filter(l=>l.trim()).map(t=>({t,d:false}));const nx=it.length?it:[{t:'',d:false}];setItems(nx);onChange({...n,title,check:true,items:nx,text:txt,updated:Date.now()})}
+    else{const t=items.map(i=>i.t).join('\n');setTxt(t);onChange({...n,title,check:false,text:t,items,updated:Date.now()})}};
   const setItem=(i,p)=>setItems(items.map((x,j)=>j===i?{...x,...p}:x));
   const addItemAfter=i=>{const nx=[...items.slice(0,i+1),{t:'',d:false},...items.slice(i+1)];setItems(nx);setTimeout(()=>itemRefs.current[i+1]&&itemRefs.current[i+1].focus(),10)};
   const delItem=i=>{if(items.length<=1){setItems([{t:'',d:false}]);return}const nx=items.filter((_,j)=>j!==i);setItems(nx);setTimeout(()=>itemRefs.current[Math.max(0,i-1)]&&itemRefs.current[Math.max(0,i-1)].focus(),10)};
+  const onAttach=e=>{
+    const files=Array.from(e.target.files||[]);e.target.value='';
+    if(!files.length)return;
+    files.forEach(f=>{
+      if(f.size>420*1024){onNotify&&onNotify(f.name+' is over 400 KB (use smaller file for sync)');return}
+      const rd=new FileReader();
+      rd.onload=()=>{
+        const next=[...(n.attachments||[]),{id:mkId(),name:f.name,type:f.type||'file',size:f.size,data:rd.result}];
+        onChange({...n,title,text:txt,items,attachments:next,updated:Date.now()});
+        playClickSound('pop');
+      };
+      rd.readAsDataURL(f);
+    });
+  };
+  const rmAtt=id=>onChange({...n,title,text:txt,items,attachments:atts.filter(a=>a.id!==id),updated:Date.now()});
+  const setStyle=(k,v)=>onChange({...n,title,text:txt,items,style:{...st,[k]:v},updated:Date.now()});
   const col=COLORS.find(c=>c.id===(n.color||'default'))||COLORS[0];
   const words=wc({...n,text:txt,items});
   const ib='p-1.5 rounded-lg hover:bg-zinc-900/5 dark:hover:bg-white/10 ';
+  const fontCls=st.font==='serif'?'font-serif':st.font==='mono'?'font-mono':'font-sans';
+  const sizeCls=st.size==='lg'?'text-base':st.size==='sm'?'text-xs':'text-sm';
+  const alignCls=st.align==='center'?'text-center':'text-left';
+  const allCats=[...new Set([...TAGS,...(folders||[])])];
+  const activeCat=n.folder||n.tag||'Quick Thoughts';
   return h`<div className=${'group relative rounded-2xl border p-4 hover:-translate-y-0.5 hover:shadow-lg transition '+col.card+' '+(n.pinned?col.pin:col.border)}>
-    <div className="flex items-center justify-between gap-2 mb-2.5">
-      <select aria-label="Note tag" value=${n.tag} onChange=${e=>{playClickSound('click');onChange({...n,tag:e.target.value,updated:Date.now()})}} className="text-[11px] rounded-full bg-zinc-900/5 dark:bg-white/10 px-2.5 py-1 outline-none cursor-pointer">${TAGS.map(t=>h`<option key=${t} className="bg-white dark:bg-zinc-900">${t}</option>`)}</select>
-      <span className="text-[10px] text-zinc-400 tabular-nums">${saved?relTime(n.updated):'Saving…'}</span></div>
-    ${n.check?h`<div className="space-y-1.5">${items.map((it,i)=>h`<div key=${i} className="group/item flex items-center gap-2"><input type="checkbox" checked=${it.d} onChange=${()=>{playClickSound('click');setItem(i,{d:!it.d})}} className="accent-zinc-800 dark:accent-zinc-200 cursor-pointer"/><input ref=${el=>itemRefs.current[i]=el} value=${it.t} placeholder="List item…" onChange=${e=>setItem(i,{t:e.target.value})} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();playClickSound('click');addItemAfter(i)}else if(e.key==='Backspace'&&!it.t&&items.length>1){e.preventDefault();delItem(i)}}} className=${'flex-1 bg-transparent text-sm outline-none '+(it.d?'line-through text-zinc-400':'')}/><button type="button" aria-label="Remove item" onClick=${()=>{playClickSound('click');delItem(i)}} className="opacity-0 group-hover/item:opacity-100 focus:opacity-100 p-0.5 text-zinc-400 hover:text-red-500 transition"><${Ic} n="x" c="w-3.5 h-3.5"/></button></div>`)}
-      <button type="button" onClick=${()=>{playClickSound('click');addItemAfter(items.length-1)}} className="text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 pt-0.5">+ Add item</button></div>`
-    :h`<textarea ref=${areaRef} value=${txt} rows=${Math.max(3,txt.split('\n').length)} onChange=${e=>setTxt(e.target.value)} onBlur=${()=>{if(txt!==n.text){onChange({...n,text:txt,items,isNew:false,updated:Date.now()});setSaved(true)}}} placeholder="Write something…" className="w-full bg-transparent text-sm outline-none leading-relaxed"/>`}
-    ${palOpen&&h`<div className="flex items-center gap-2 py-2 mt-1 border-t border-zinc-200/60 dark:border-zinc-800/60">${COLORS.map(c=>h`<button key=${c.id} type="button" aria-label=${'Color '+c.label} onClick=${()=>{playClickSound('click');onChange({...n,color:c.id,updated:Date.now()});setPalOpen(false)}} className=${'w-5 h-5 rounded-full '+c.dot+' transition hover:scale-110 '+(col.id===c.id?'ring-2 ring-offset-2 ring-zinc-900 dark:ring-white dark:ring-offset-zinc-900':'')}/>`)}</div>`}
+    <div className="flex items-center justify-between gap-2 mb-2">
+      <select aria-label="Note folder or tag" disabled=${!!n.deletedAt} value=${activeCat} onChange=${e=>{playClickSound('click');const v=e.target.value;const isDef=TAGS.includes(v);onChange({...n,tag:isDef?v:n.tag,folder:isDef?'':v,updated:Date.now()})}} className="text-[11px] rounded-full bg-zinc-900/5 dark:bg-white/10 px-2.5 py-1 outline-none cursor-pointer max-w-[140px] truncate">${allCats.map(t=>h`<option key=${t} className="bg-white dark:bg-zinc-900">${t}</option>`)}</select>
+      <div className="flex items-center gap-1.5">
+        ${n.locked&&h`<span className="text-[#4555a6] dark:text-[#aebcec]" title="Locked"><${Ic} n="lock" c="w-3 h-3"/></span>`}
+        <span className="text-[10px] text-zinc-400 tabular-nums">${n.deletedAt?'Deleted '+relTime(n.deletedAt):saved?relTime(n.updated):'Saving…'}</span>
+      </div>
+    </div>
+    ${!n.deletedAt&&h`<input type="text" value=${title} onChange=${e=>setTitle(e.target.value)} placeholder="Title (optional)…" className=${'w-full bg-transparent text-sm font-semibold outline-none mb-1.5 placeholder:text-zinc-400/60 '+fontCls+' '+alignCls}/>`}
+    ${!!n.deletedAt&&title&&h`<div className=${'text-sm font-semibold mb-1.5 '+fontCls+' '+alignCls}>${title}</div>`}
+    ${n.check?h`<div className=${'space-y-1.5 '+fontCls+' '+sizeCls}>${items.map((it,i)=>h`<div key=${i} className="group/item flex items-center gap-2"><input type="checkbox" disabled=${!!n.deletedAt} checked=${it.d} onChange=${()=>{playClickSound('click');setItem(i,{d:!it.d})}} className="accent-zinc-800 dark:accent-zinc-200 cursor-pointer"/><input ref=${el=>itemRefs.current[i]=el} disabled=${!!n.deletedAt} value=${it.t} placeholder="List item…" onChange=${e=>setItem(i,{t:e.target.value})} onKeyDown=${e=>{if(e.key==='Enter'){e.preventDefault();playClickSound('click');addItemAfter(i)}else if(e.key==='Backspace'&&!it.t&&items.length>1){e.preventDefault();delItem(i)}}} className=${'flex-1 bg-transparent outline-none '+(it.d?'line-through text-zinc-400':'')}/>${!n.deletedAt&&h`<button type="button" aria-label="Remove item" onClick=${()=>{playClickSound('click');delItem(i)}} className="opacity-0 group-hover/item:opacity-100 focus:opacity-100 p-0.5 text-zinc-400 hover:text-red-500 transition"><${Ic} n="x" c="w-3.5 h-3.5"/></button>`}</div>`)}
+      ${!n.deletedAt&&h`<button type="button" onClick=${()=>{playClickSound('click');addItemAfter(items.length-1)}} className="text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 pt-0.5">+ Add item</button>`}</div>`
+    :h`<textarea ref=${areaRef} readOnly=${!!n.deletedAt} value=${txt} rows=${Math.max(3,txt.split('\n').length)} onChange=${e=>setTxt(e.target.value)} onBlur=${()=>{if(txt!==n.text){onChange({...n,title,text:txt,items,isNew:false,updated:Date.now()});setSaved(true)}}} placeholder="Write something…" className=${'w-full bg-transparent outline-none leading-relaxed '+fontCls+' '+sizeCls+' '+alignCls}/>`}
+    ${atts.length>0&&h`<div className="mt-2.5 space-y-2">
+      ${atts.filter(a=>a.type&&a.type.startsWith('image/')).map(a=>h`<div key=${a.id} className="relative group/att rounded-xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800">
+        <img src=${a.data} alt=${a.name} className="w-full max-h-40 object-cover"/>
+        ${!n.deletedAt&&h`<button type="button" aria-label="Remove attachment" onClick=${()=>rmAtt(a.id)} className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 text-white grid place-items-center opacity-0 group-hover/att:opacity-100 transition"><${Ic} n="x" c="w-3 h-3"/></button>`}
+      </div>`)}
+      ${atts.filter(a=>!a.type||!a.type.startsWith('image/')).map(a=>h`<div key=${a.id} className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-900/[0.03] dark:bg-white/[0.04] px-2.5 py-1.5 text-xs">
+        <a href=${a.data} download=${a.name} className="flex items-center gap-1.5 min-w-0 truncate hover:underline"><${Ic} n="paperclip" c="w-3.5 h-3.5 shrink-0"/><span className="truncate">${a.name}</span></a>
+        <span className="text-[10px] text-zinc-400 shrink-0">${Math.max(1,Math.round((a.size||0)/1024))}KB</span>
+        ${!n.deletedAt&&h`<button type="button" aria-label="Remove attachment" onClick=${()=>rmAtt(a.id)} className="text-zinc-400 hover:text-rose-500 shrink-0"><${Ic} n="x" c="w-3 h-3"/></button>`}
+      </div>`)}
+    </div>`}
+    ${palOpen&&!n.deletedAt&&h`<div className="space-y-2.5 py-2.5 mt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div className="flex items-center gap-2 flex-wrap">${COLORS.map(c=>h`<button key=${c.id} type="button" aria-label=${'Color '+c.label} onClick=${()=>{playClickSound('click');onChange({...n,color:c.id,updated:Date.now()})}} className=${'w-5 h-5 rounded-full '+c.dot+' transition hover:scale-110 '+(col.id===c.id?'ring-2 ring-offset-2 ring-zinc-900 dark:ring-white dark:ring-offset-zinc-900':'')}/>`)}</div>
+      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+        ${[['sans','Sans'],['serif','Serif'],['mono','Mono']].map(([k,l])=>h`<button key=${k} type="button" onClick=${()=>{playClickSound('click');setStyle('font',k)}} className=${'px-2 py-0.5 rounded-md border '+((st.font||'sans')===k?'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-transparent':'border-zinc-200 dark:border-zinc-700 text-zinc-500')}>${l}</button>`)}
+        <span className="w-px h-3.5 bg-zinc-200 dark:bg-zinc-800 mx-0.5"/>
+        ${[['sm','S'],['md','M'],['lg','L']].map(([k,l])=>h`<button key=${k} type="button" onClick=${()=>{playClickSound('click');setStyle('size',k)}} className=${'px-2 py-0.5 rounded-md border '+((st.size||'md')===k?'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-transparent':'border-zinc-200 dark:border-zinc-700 text-zinc-500')}>${l}</button>`)}
+        <span className="w-px h-3.5 bg-zinc-200 dark:bg-zinc-800 mx-0.5"/>
+        ${[['left','Left'],['center','Center']].map(([k,l])=>h`<button key=${k} type="button" onClick=${()=>{playClickSound('click');setStyle('align',k)}} className=${'px-2 py-0.5 rounded-md border '+((st.align||'left')===k?'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-transparent':'border-zinc-200 dark:border-zinc-700 text-zinc-500')}>${l}</button>`)}
+      </div>
+    </div>`}
+    <input ref=${fileRef} type="file" multiple className="hidden" onChange=${onAttach}/>
     <div className="flex items-center gap-0.5 mt-2 text-zinc-500">
-      <${Btn} cls=${ib+(n.pinned?'text-amber-500':'')} aria-label=${n.pinned?'Unpin':'Pin'} title=${n.pinned?'Unpin':'Pin'} onClick=${()=>onChange({...n,text:txt,items,pinned:!n.pinned})}><${Ic} n="pin"/></${Btn}>
-      <${Btn} cls=${ib+(n.check?'text-emerald-500':'')} aria-label="Checklist" title="Toggle checklist" type="pop" onClick=${toggleCheck}><${Ic} n="check"/></${Btn}>
-      <${Btn} cls=${ib+(palOpen?'text-[#4555a6] dark:text-[#aebcec]':'')} aria-label="Color accent" title="Color accent" onClick=${()=>setPalOpen(!palOpen)}><${Ic} n="palette"/></${Btn}>
-      <${Btn} cls=${ib+(copied?'text-emerald-500':'')} aria-label="Copy" title="Copy note" onClick=${()=>{try{navigator.clipboard.writeText(n.check?items.map(i=>(i.d?'[x] ':'[ ] ')+i.t).join('\n'):txt);setCopied(true);setTimeout(()=>setCopied(false),1400)}catch(e){}}}><${Ic} n="copy"/></${Btn}>
-      ${copied&&h`<span className="text-[10px] text-emerald-500 font-medium ml-1">Copied</span>`}
-      <span className="ml-auto text-[10px] text-zinc-400 mr-1 tabular-nums">${words}w</span>
-      <${Btn} cls=${ib+'hover:text-red-500'} aria-label="Delete" title="Delete note" type="trash" onClick=${onDelete}><${Ic} n="trash"/></${Btn}></div></div>`;
+      ${n.deletedAt?h`<${React.Fragment}>
+        <${Btn} cls=${ib+'text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1 text-xs !px-2'} aria-label="Restore note" title="Restore note" onClick=${onRestore}><${Ic} n="restore" c="w-3.5 h-3.5"/>Restore</${Btn}>
+        <span className="ml-auto text-[10px] text-zinc-400 mr-1 tabular-nums">${words}w</span>
+        <${Btn} cls=${ib+'text-rose-500 hover:bg-rose-500/10 inline-flex items-center gap-1 text-xs !px-2'} aria-label="Delete forever" title="Delete forever" type="trash" onClick=${onDelete}><${Ic} n="trash" c="w-3.5 h-3.5"/>Delete</${Btn}>
+      </${React.Fragment}`:h`<${React.Fragment}>
+        <${Btn} cls=${ib+(n.pinned?'text-amber-500':'')} aria-label=${n.pinned?'Unpin':'Pin'} title=${n.pinned?'Unpin':'Pin'} onClick=${()=>onChange({...n,title,text:txt,items,pinned:!n.pinned,updated:Date.now()})}><${Ic} n="pin"/></${Btn}>
+        <${Btn} cls=${ib+(n.check?'text-emerald-500':'')} aria-label="Checklist" title="Toggle checklist" type="pop" onClick=${toggleCheck}><${Ic} n="check"/></${Btn}>
+        <${Btn} cls=${ib+(palOpen?'text-[#4555a6] dark:text-[#aebcec]':'')} aria-label="Customize note" title="Customize note" onClick=${()=>setPalOpen(!palOpen)}><${Ic} n="palette"/></${Btn}>
+        <${Btn} cls=${ib} aria-label="Attach file" title="Attach file or image" onClick=${()=>fileRef.current&&fileRef.current.click()}><${Ic} n="paperclip"/></${Btn}>
+        <${Btn} cls=${ib+(n.locked?'text-[#4555a6] dark:text-[#aebcec]':'')} aria-label=${n.locked?'Unlock note':'Lock note'} title=${n.locked?'Unlock note':'Lock note'} onClick=${onLockToggle}><${Ic} n=${n.locked?'unlock':'lock'}/></${Btn}>
+        <${Btn} cls=${ib+(n.archived?'text-[#4555a6] dark:text-[#aebcec]':'')} aria-label=${n.archived?'Unarchive':'Archive'} title=${n.archived?'Unarchive':'Archive'} onClick=${onArchive}><${Ic} n="archive"/></${Btn}>
+        <${Btn} cls=${ib+(copied?'text-emerald-500':'')} aria-label="Copy" title="Copy note" onClick=${()=>{try{navigator.clipboard.writeText((title?title+'\n':'')+(n.check?items.map(i=>(i.d?'[x] ':'[ ] ')+i.t).join('\n'):txt));setCopied(true);setTimeout(()=>setCopied(false),1400)}catch(e){}}}><${Ic} n="copy"/></${Btn}>
+        ${copied&&h`<span className="text-[10px] text-emerald-500 font-medium ml-1">Copied</span>`}
+        <span className="ml-auto text-[10px] text-zinc-400 mr-1 tabular-nums">${words}w</span>
+        <${Btn} cls=${ib+'hover:text-red-500'} aria-label="Delete" title="Move to Recently Deleted" type="trash" onClick=${onDelete}><${Ic} n="trash"/></${Btn}>
+      </${React.Fragment}>`}
+    </div></div>`;
 }
 
-function NotesStudio({notes,setNotes}){
-  const [q,setQ]=useState(''),[tag,setTag]=useState('All'),[quick,setQuick]=useState(''),[deleted,setDeleted]=useState(null);
+function NotesStudio({notes,setNotes,user}){
+  const uKey=(user&&user.email)||'guest@memoire.app';
+  const fKey='ow:folders:'+uKey,pinKey='ow:lockPin:'+uKey;
+  const [q,setQ]=useState(''),[section,setSection]=useState('All'),[quick,setQuick]=useState(''),[deleted,setDeleted]=useState(null),[noteMsg,setNoteMsg]=useState('');
+  const [folders,setFolders]=useState(()=>store.get(fKey,[]));
+  const [newFolder,setNewFolder]=useState(''),[folderOpen,setFolderOpen]=useState(false);
+  const [lockPin,setLockPin]=useState(()=>store.get(pinKey,''));
+  const [vaultOpen,setVaultOpen]=useState(false),[pinInput,setPinInput]=useState(''),[pinErr,setPinErr]=useState('');
+  const [pendingLockNote,setPendingLockNote]=useState(null),[setupPin,setSetupPin]=useState('');
   const searchRef=useRef(null),undoTimer=useRef(null);
+  const notify=m=>{setNoteMsg(m);setTimeout(()=>setNoteMsg(''),2600)};
+  useEffect(()=>{store.set(fKey,folders)},[folders]);
   useEffect(()=>{const onKey=e=>{
     if((e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){
       e.preventDefault();searchRef.current&&searchRef.current.focus();
     }else if(e.key==='Escape'&&document.activeElement===searchRef.current){setQ('');searchRef.current.blur()}
   };addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[]);
-  const add=(text,t,isNew=false)=>{playClickSound('pop');setNotes([{id:mkId(),text,tag:t||(tag==='All'?'Quick Thoughts':tag),color:'default',pinned:false,check:false,items:[],isNew,created:Date.now(),updated:Date.now()},...notes])};
-  const remove=n=>{clearTimeout(undoTimer.current);setDeleted(n);setNotes(notes.filter(x=>x.id!==n.id));undoTimer.current=setTimeout(()=>setDeleted(null),5000)};
-  const undo=()=>{if(!deleted)return;playClickSound('pop');clearTimeout(undoTimer.current);setNotes([deleted,...notes]);setDeleted(null)};
+  const addFolder=e=>{e.preventDefault();const f=newFolder.trim();if(!f||TAGS.includes(f)||folders.includes(f))return;playClickSound('pop');setFolders([...folders,f]);setNewFolder('');setFolderOpen(false);setSection('folder:'+f)};
+  const delFolder=f=>{setFolders(folders.filter(x=>x!==f));setNotes(notes.map(n=>n.folder===f?{...n,folder:'',updated:Date.now()}:n));if(section==='folder:'+f)setSection('All')};
+  const add=(text,t,isNew=false)=>{
+    playClickSound('pop');
+    const isFolder=section.startsWith('folder:');
+    const folderName=isFolder?section.slice(7):'';
+    const tagVal=t||(TAGS.includes(section)?section:'Quick Thoughts');
+    setNotes([{id:mkId(),title:'',text,tag:tagVal,folder:folderName,color:'default',pinned:section==='Pinned',archived:section==='Archive',deletedAt:0,locked:section==='Locked'&&vaultOpen,style:{},attachments:[],check:false,items:[],isNew,created:Date.now(),updated:Date.now()},...notes]);
+  };
+  const softDelete=n=>{
+    if(n.deletedAt){setNotes(notes.filter(x=>x.id!==n.id));playClickSound('trash');notify('Deleted permanently');return}
+    clearTimeout(undoTimer.current);setDeleted(n);
+    setNotes(notes.map(x=>x.id===n.id?{...x,deletedAt:Date.now(),pinned:false,updated:Date.now()}:x));
+    undoTimer.current=setTimeout(()=>setDeleted(null),5000);
+  };
+  const undo=()=>{if(!deleted)return;playClickSound('pop');clearTimeout(undoTimer.current);setNotes(notes.map(x=>x.id===deleted.id?{...x,deletedAt:0,updated:Date.now()}:x));setDeleted(null)};
+  const restore=n=>{playClickSound('pop');setNotes(notes.map(x=>x.id===n.id?{...x,deletedAt:0,archived:false,updated:Date.now()}:x));notify('Restored note')};
+  const emptyTrash=()=>{playClickSound('trash');setNotes(notes.filter(x=>!x.deletedAt));notify('Trash emptied')};
+  const toggleArchive=n=>{playClickSound('pop');const next=!n.archived;setNotes(notes.map(x=>x.id===n.id?{...x,archived:next,pinned:next?false:x.pinned,updated:Date.now()}:x));notify(next?'Moved to Archive':'Restored from Archive')};
+  const toggleLock=n=>{
+    if(!lockPin){setPendingLockNote(n);return}
+    playClickSound('pop');
+    const next=!n.locked;
+    setNotes(notes.map(x=>x.id===n.id?{...x,locked:next,updated:Date.now()}:x));
+    notify(next?'Moved to Locked Notes':'Unlocked note');
+  };
+  const saveNewPin=e=>{e.preventDefault();const p=setupPin.trim();if(p.length<4){return}store.set(pinKey,p);setLockPin(p);setSetupPin('');setVaultOpen(true);
+    if(pendingLockNote){setNotes(notes.map(x=>x.id===pendingLockNote.id?{...x,locked:true,updated:Date.now()}:x));setPendingLockNote(null);notify('Vault passcode set & note locked')}
+    else notify('Vault passcode created');
+  };
+  const unlockVault=e=>{e.preventDefault();if(pinInput.trim()===lockPin){setVaultOpen(true);setPinInput('');setPinErr('');playClickSound('pop')}else setPinErr('Incorrect passcode')};
   const exportNotes=()=>{playClickSound('pop');const blob=new Blob([JSON.stringify(notes,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='memoire-notes.json';a.click();URL.revokeObjectURL(url)};
-  const list=useMemo(()=>notes.filter(n=>(tag==='All'||n.tag===tag)&&((n.check?n.items.map(i=>i.t).join(' '):n.text)+n.tag).toLowerCase().includes(q.toLowerCase()))
-    .sort((a,b)=>(b.pinned-a.pinned)||(b.updated-a.updated)),[notes,q,tag]);
-  return h`<div className="grid lg:grid-cols-[240px_1fr] gap-5 sm:gap-6 min-w-0">
+
+  const activeNotes=useMemo(()=>notes.filter(n=>!n.deletedAt&&!n.archived&&!n.locked),[notes]);
+  const archivedNotes=useMemo(()=>notes.filter(n=>!n.deletedAt&&n.archived&&!n.locked),[notes]);
+  const lockedNotes=useMemo(()=>notes.filter(n=>!n.deletedAt&&n.locked),[notes]);
+  const trashedNotes=useMemo(()=>notes.filter(n=>!!n.deletedAt),[notes]);
+
+  const list=useMemo(()=>{
+    let base=activeNotes;
+    if(section==='Pinned')base=activeNotes.filter(n=>n.pinned);
+    else if(section==='Archive')base=archivedNotes;
+    else if(section==='Locked')base=vaultOpen?lockedNotes:[];
+    else if(section==='Trash')base=trashedNotes;
+    else if(section.startsWith('folder:'))base=activeNotes.filter(n=>n.folder===section.slice(7));
+    else if(TAGS.includes(section))base=activeNotes.filter(n=>n.tag===section&&!n.folder);
+    return base.filter(n=>((n.title||'')+(n.check?n.items.map(i=>i.t).join(' '):n.text)+(n.folder||n.tag)).toLowerCase().includes(q.toLowerCase()))
+      .sort((a,b)=>(b.pinned-a.pinned)||(b.updated-a.updated));
+  },[notes,activeNotes,archivedNotes,lockedNotes,trashedNotes,q,section,vaultOpen]);
+
+  const navBtn=(k,ic,label,cnt)=>h`<button key=${k} type="button" onClick=${()=>{playClickSound('click');setSection(k)}} className=${'shrink-0 w-auto lg:w-full flex items-center justify-between gap-2 text-left text-xs sm:text-sm rounded-full px-3.5 py-1.5 border transition '+(section===k?'bg-[#0f111a] text-white border-[#0f111a] dark:bg-[#eef0f4] dark:text-[#090a0d] dark:border-[#eef0f4] font-medium':'border-zinc-200/80 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/40')}>
+    <span className="inline-flex items-center gap-2 truncate"><${Ic} n=${ic} c="w-3.5 h-3.5 shrink-0"/><span>${label}</span></span>
+    <span className="opacity-55 text-[11px] tabular-nums">${cnt}</span></button>`;
+
+  return h`<div className="grid lg:grid-cols-[248px_1fr] gap-5 sm:gap-6 min-w-0">
     <aside className="min-w-0 space-y-4">
       <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"><${Ic} n="search"/></span>
-        <input ref=${searchRef} value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search notes ( / )" className="w-full rounded-full border border-zinc-200 dark:border-zinc-800 bg-transparent pl-9 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-zinc-400/40"/>
+        <input ref=${searchRef} value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search notes ( / )" className="w-full rounded-full border border-zinc-200 dark:border-zinc-800 bg-transparent pl-9 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-[#586abd]/40"/>
         ${q&&h`<button type="button" aria-label="Clear search" onClick=${()=>setQ('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><${Ic} n="x" c="w-3.5 h-3.5"/></button>`}</div>
-      <div className="flex lg:flex-col gap-2 overflow-x-auto pb-1">${['All',...TAGS].map(t=>h`<${Btn} key=${t} cls=${'shrink-0 text-left text-xs sm:text-sm rounded-full px-3.5 sm:px-4 py-1.5 border '+(tag===t?'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white':'border-zinc-200/80 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400')} onClick=${()=>setTag(t)}>${t}${t!=='All'?h`<span className="opacity-50"> · ${notes.filter(n=>n.tag===t).length}</span>`:h`<span className="opacity-50"> · ${notes.length}</span>`}</${Btn}>`)}</div>
+      <div>
+        <div className="hidden lg:block px-2 mb-1.5 font-mono uppercase text-[10px] tracking-[0.14em] text-zinc-400">Workspace</div>
+        <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1">
+          ${navBtn('All','notes','All Notes',activeNotes.length)}
+          ${navBtn('Pinned','pin','Pinned',activeNotes.filter(n=>n.pinned).length)}
+          ${navBtn('Archive','archive','Archive',archivedNotes.length)}
+          ${navBtn('Locked','lock','Locked',lockedNotes.length)}
+          ${navBtn('Trash','trash','Recently Deleted',trashedNotes.length)}
+        </div>
+      </div>
+      <div>
+        <div className="flex items-center justify-between px-1 mb-1.5">
+          <span className="font-mono uppercase text-[10px] tracking-[0.14em] text-zinc-400">Folders & Tags</span>
+          <button type="button" onClick=${()=>{playClickSound('click');setFolderOpen(!folderOpen)}} className="text-[11px] font-medium text-[#4555a6] dark:text-[#aebcec] hover:underline">+ Folder</button>
+        </div>
+        ${folderOpen&&h`<form onSubmit=${addFolder} className="flex gap-1.5 mb-2">
+          <input value=${newFolder} onChange=${e=>setNewFolder(e.target.value)} placeholder="Folder name…" className="flex-1 min-w-0 rounded-full border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-1 text-xs outline-none focus:ring-2 focus:ring-[#586abd]/30"/>
+          <button type="submit" className=${primary+' !py-1 !px-3 !text-xs'}>Add</button>
+        </form>`}
+        <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1">
+          ${folders.map(f=>h`<div key=${f} className="shrink-0 flex items-center gap-1 group">
+            <button type="button" onClick=${()=>{playClickSound('click');setSection('folder:'+f)}} className=${'flex-1 flex items-center justify-between gap-2 text-left text-xs sm:text-sm rounded-full px-3.5 py-1.5 border transition '+(section==='folder:'+f?'bg-[#0f111a] text-white border-[#0f111a] dark:bg-[#eef0f4] dark:text-[#090a0d] dark:border-[#eef0f4] font-medium':'border-zinc-200/80 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/40')}>
+              <span className="inline-flex items-center gap-2 truncate"><${Ic} n="folder" c="w-3.5 h-3.5 shrink-0"/><span>${f}</span></span>
+              <span className="opacity-55 text-[11px] tabular-nums">${activeNotes.filter(n=>n.folder===f).length}</span>
+            </button>
+            <button type="button" aria-label=${'Delete folder '+f} onClick=${()=>delFolder(f)} className="opacity-60 lg:opacity-0 group-hover:opacity-100 p-1 text-zinc-400 hover:text-rose-500 transition"><${Ic} n="x" c="w-3 h-3"/></button>
+          </div>`)}
+          ${TAGS.map(t=>navBtn(t,'grid',t,activeNotes.filter(n=>n.tag===t&&!n.folder).length))}
+        </div>
+      </div>
       <div className="flex lg:flex-col gap-2">
         <${Btn} cls=${primary+' flex-1 lg:w-full flex items-center justify-center gap-2 !px-4'} type="pop" onClick=${()=>add('',null,true)}><${Ic} n="plus"/>New Note</${Btn}>
         <${Btn} cls=${ghost+' flex items-center justify-center gap-2 !py-2 !px-3 text-xs'} onClick=${exportNotes}><${Ic} n="download" c="w-3.5 h-3.5"/>Export JSON</${Btn}>
       </div>
     </aside>
     <div className="min-w-0">
-      <form onSubmit=${e=>{e.preventDefault();if(quick.trim()){add(quick.trim());setQuick('')}}} className="flex gap-2 mb-5 min-w-0">
-        <input value=${quick} onChange=${e=>setQuick(e.target.value)} placeholder="Jot a quick thought…" className="flex-1 min-w-0 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 sm:px-5 py-2.5 sm:py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-400/40"/>
-        <button className=${primary+' shrink-0 !px-4 sm:!px-5'}>Add</button></form>
-      ${list.length?h`<div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 items-start">${list.map(n=>h`<${NoteCard} key=${n.id} n=${n} onChange=${u=>setNotes(notes.map(x=>x.id===u.id?u:x))} onDelete=${()=>remove(n)}/>`)}</div>`
-        :h`<div className="text-center text-zinc-400 py-20 text-sm space-y-3"><p>${q||tag!=='All'?'No matching notes found.':'No notes here yet. Your quiet sanctuary awaits.'}</p>${(q||tag!=='All')&&h`<${Btn} cls=${ghost+' !py-1.5 !px-4 text-xs'} onClick=${()=>{setQ('');setTag('All')}}>Clear filters</${Btn}>`}</div>`}
+      ${section!=='Trash'&&!(section==='Locked'&&!vaultOpen)&&h`<form onSubmit=${e=>{e.preventDefault();if(quick.trim()){add(quick.trim());setQuick('')}}} className="flex gap-2 mb-5 min-w-0">
+        <input value=${quick} onChange=${e=>setQuick(e.target.value)} placeholder=${section.startsWith('folder:')?'Add note to '+section.slice(7)+'…':'Jot a quick thought…'} className="flex-1 min-w-0 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 sm:px-5 py-2.5 sm:py-3 text-sm outline-none focus:ring-2 focus:ring-[#586abd]/40"/>
+        <button className=${primary+' shrink-0 !px-4 sm:!px-5'}>Add</button></form>`}
+      ${section==='Trash'&&trashedNotes.length>0&&h`<div className="flex items-center justify-between gap-3 mb-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 px-4 py-2.5 text-xs text-zinc-500">
+        <span>Notes in Recently Deleted can be restored or permanently removed.</span>
+        <${Btn} cls="text-rose-500 font-medium hover:underline shrink-0" type="trash" onClick=${emptyTrash}>Empty Trash</${Btn}>
+      </div>`}
+      ${section==='Locked'&&vaultOpen&&h`<div className="flex items-center justify-between gap-3 mb-4 rounded-2xl border border-[#586abd]/30 bg-[#e8eeff]/40 dark:bg-[#1e2335]/40 px-4 py-2.5 text-xs">
+        <span className="inline-flex items-center gap-2 text-[#4555a6] dark:text-[#aebcec] font-medium"><${Ic} n="unlock" c="w-3.5 h-3.5"/>Locked Vault Unlocked</span>
+        <${Btn} cls="text-zinc-500 hover:text-zinc-900 dark:hover:text-white font-medium" onClick=${()=>setVaultOpen(false)}>Lock Vault</${Btn}>
+      </div>`}
+      ${section==='Locked'&&!vaultOpen?h`<div className="max-w-sm mx-auto my-12 rounded-2xl border border-[#dfe1e7] dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-6 text-center space-y-4 shadow-lg">
+        <div className="w-11 h-11 mx-auto rounded-2xl bg-[#e8eeff] dark:bg-[#1e2335] text-[#4555a6] dark:text-[#aebcec] grid place-items-center"><${Ic} n="lock" c="w-5 h-5"/></div>
+        <div><h3 className="font-medium text-base">${lockPin?'Unlock Private Notes':'Set a Vault Passcode'}</h3>
+          <p className="text-xs text-zinc-500 mt-1">${lockPin?'Enter your passcode to view and edit locked notes.':'Create a 4+ character passcode to protect your locked notes.'}</p></div>
+        ${lockPin?h`<form onSubmit=${unlockVault} className="space-y-3">
+          <input type="password" value=${pinInput} onChange=${e=>{setPinInput(e.target.value);setPinErr('')}} placeholder="Enter passcode" className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent px-3.5 py-2 text-sm text-center tracking-widest outline-none focus:ring-2 focus:ring-[#586abd]/30"/>
+          ${pinErr&&h`<div className="text-xs text-rose-500">${pinErr}</div>`}
+          <button type="submit" className=${primary+' w-full'}>Unlock Vault</button>
+        </form>`:h`<form onSubmit=${saveNewPin} className="space-y-3">
+          <input type="password" required minLength="4" value=${setupPin} onChange=${e=>setSetupPin(e.target.value)} placeholder="New passcode (min 4 chars)" className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent px-3.5 py-2 text-sm text-center tracking-widest outline-none focus:ring-2 focus:ring-[#586abd]/30"/>
+          <button type="submit" className=${primary+' w-full'}>Set Passcode</button>
+        </form>`}
+      </div>`
+      :list.length?h`<div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 items-start">${list.map(n=>h`<${NoteCard} key=${n.id} n=${n} folders=${folders} onNotify=${notify} onChange=${u=>setNotes(notes.map(x=>x.id===u.id?u:x))} onDelete=${()=>softDelete(n)} onArchive=${()=>toggleArchive(n)} onRestore=${()=>restore(n)} onLockToggle=${()=>toggleLock(n)}/>`)}</div>`
+        :h`<div className="text-center text-zinc-400 py-20 text-sm space-y-3"><p>${q?'No matching notes found.':section==='Trash'?'Recently Deleted is empty.':section==='Archive'?'No archived notes yet.':section==='Locked'?'No locked notes yet.':'No notes here yet. Your quiet sanctuary awaits.'}</p>${q&&h`<${Btn} cls=${ghost+' !py-1.5 !px-4 text-xs'} onClick=${()=>setQ('')}>Clear search</${Btn}>`}</div>`}
     </div>
-    ${deleted&&h`<div role="status" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-sm shadow-xl"><span className="text-xs sm:text-sm">Note deleted</span><button type="button" onClick=${undo} className="font-semibold text-[#aebcec] dark:text-[#4555a6] hover:underline">Undo</button></div>`}
+    ${pendingLockNote&&h`<div onClick=${()=>setPendingLockNote(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/50 backdrop-blur-sm p-4">
+      <div onClick=${e=>e.stopPropagation()} className="ow-fadeup w-full max-w-xs rounded-2xl border border-[#dfe1e7] dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xl space-y-3 text-center">
+        <div className="w-10 h-10 mx-auto rounded-xl bg-[#e8eeff] dark:bg-[#1e2335] text-[#4555a6] dark:text-[#aebcec] grid place-items-center"><${Ic} n="lock" c="w-5 h-5"/></div>
+        <div className="text-sm font-medium">Create Vault Passcode</div>
+        <p className="text-xs text-zinc-500">Set a 4+ character passcode to lock private notes.</p>
+        <form onSubmit=${saveNewPin} className="space-y-2.5">
+          <input type="password" required minLength="4" autoFocus value=${setupPin} onChange=${e=>setSetupPin(e.target.value)} placeholder="Passcode (min 4 chars)" className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-sm text-center tracking-widest outline-none focus:ring-2 focus:ring-[#586abd]/30"/>
+          <div className="flex gap-2"><button type="button" onClick=${()=>setPendingLockNote(null)} className=${ghost+' flex-1 !py-2 !text-xs'}>Cancel</button><button type="submit" className=${primary+' flex-1 !py-2 !text-xs'}>Lock Note</button></div>
+        </form>
+      </div>
+    </div>`}
+    ${deleted&&h`<div role="status" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-sm shadow-xl"><span className="text-xs sm:text-sm">Moved to Recently Deleted</span><button type="button" onClick=${undo} className="font-semibold text-[#aebcec] dark:text-[#4555a6] hover:underline">Undo</button></div>`}
+    ${noteMsg&&h`<div role="status" className="fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 text-xs font-medium shadow-xl">${noteMsg}</div>`}
   </div>`;
 }
 
@@ -1041,7 +1245,7 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
     const prev=prevRef.current||[];
     const prevMap=Object.fromEntries(prev.map(x=>[x.id,x]));
     const nextIds=new Set(n.map(x=>x.id));
-    const changed=n.filter(x=>!prevMap[x.id]||prevMap[x.id].updated!==x.updated||prevMap[x.id].text!==x.text||prevMap[x.id].pinned!==x.pinned||prevMap[x.id].tag!==x.tag||prevMap[x.id].color!==x.color||prevMap[x.id].check!==x.check||JSON.stringify(prevMap[x.id].items)!==JSON.stringify(x.items));
+    const changed=n.filter(x=>{const o=prevMap[x.id];return !o||o.updated!==x.updated||o.text!==x.text||o.title!==x.title||o.pinned!==x.pinned||o.tag!==x.tag||o.folder!==x.folder||o.archived!==x.archived||o.deletedAt!==x.deletedAt||o.locked!==x.locked||o.color!==x.color||o.check!==x.check||JSON.stringify(o.items)!==JSON.stringify(x.items)||JSON.stringify(o.style)!==JSON.stringify(x.style)||JSON.stringify(o.attachments)!==JSON.stringify(x.attachments)});
     const removed=prev.filter(x=>!nextIds.has(x.id)).map(x=>x.id);
     if(!changed.length&&!removed.length)return;
     prevRef.current=n;
@@ -1086,7 +1290,7 @@ function DashboardView({user,onUpdateUser,onLogout,theme,setTheme,muted,setMuted
           </div>`}
         </div>
       </div></div></header>
-    <main className="max-w-6xl mx-auto px-4 py-8">${view==='notes'?h`<${NotesStudio} notes=${notes} setNotes=${setNotes}/>`:h`<${Telemetry} notes=${notes}/>`}</main></div>`;
+    <main className="max-w-6xl mx-auto px-4 py-8">${view==='notes'?h`<${NotesStudio} notes=${notes} setNotes=${setNotes} user=${user}/>`:h`<${Telemetry} notes=${notes.filter(x=>!x.deletedAt)}/>`}</main></div>`;
 }
 
 /* ---------- Intro: encrypted-text splash (3s, click or Esc to skip) ---------- */
